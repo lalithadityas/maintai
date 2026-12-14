@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Generated ML Model Binaries (auto-trained on first startup if missing)
+ml-service/artifacts/*.joblib
+
+# Node / React
+node_modules/
+frontend/dist/
+dist/
+build/
+coverage/
+
+# Local Databases, Logs & IDE
+*.db
+*.sqlite3
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
