@@ -1,0 +1,1104 @@
+[
+  {
+    "work_order_id": "WO-2001",
+    "asset_id": "M-104",
+    "title": "Spindle Bearing Replacement & Vibration Rebalance",
+    "description": "High-frequency spindle vibration (9.85 mm/s) and thermal excursion (96.8\u00b0C) detected on CNC Spindle Drive Unit #4. Replace primary ceramic bearing SP-001 and inspect lubrication seal.",
+    "work_type": "Corrective",
+    "urgency": "Emergency",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-001",
+        "quantity": 4
+      },
+      {
+        "part_id": "SP-042",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 8.5,
+    "created_at": "2026-12-13T18:00:00",
+    "due_date": "2026-12-15"
+  },
+  {
+    "work_order_id": "WO-2002",
+    "asset_id": "M-101",
+    "title": "Coolant Pump Mechanical Seal Replacement (M-101)",
+    "description": "Scheduled corrective maintenance intervention for High-Speed CNC Spindle #01 on Line B - Precision Machining.",
+    "work_type": "Corrective",
+    "urgency": "Medium",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-050",
+        "quantity": 1
+      },
+      {
+        "part_id": "SP-073",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 3.7,
+    "created_at": "2026-12-13T00:00:00",
+    "due_date": "2026-12-21"
+  },
+  {
+    "work_order_id": "WO-2003",
+    "asset_id": "M-102",
+    "title": "Drive Belt Tension Calibration & Replacement (M-102)",
+    "description": "Scheduled preventive maintenance intervention for Hydraulic Stamping Press #02 on Line A - Heavy Forming.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-086",
+        "quantity": 3
+      }
+    ],
+    "estimated_downtime_hours": 2.3,
+    "created_at": "2026-11-29T00:00:00",
+    "due_date": "2026-12-17"
+  },
+  {
+    "work_order_id": "WO-2004",
+    "asset_id": "M-103",
+    "title": "Vibration Sensor Recalibration & Harness Check (M-103)",
+    "description": "Scheduled predictive maintenance intervention for Automated Assembly Conveyor #03 on Line C - Final Assembly.",
+    "work_type": "Predictive",
+    "urgency": "High",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-052",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-089",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 1.9,
+    "created_at": "2026-11-30T00:00:00",
+    "due_date": "2026-12-17"
+  },
+  {
+    "work_order_id": "WO-2005",
+    "asset_id": "M-104",
+    "title": "Cabinet Cooling Blower Filter Service (M-104)",
+    "description": "Scheduled preventive maintenance intervention for CNC Spindle Drive Unit #4 on Line B - Precision Machining.",
+    "work_type": "Preventive",
+    "urgency": "Low",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-001",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 2.8,
+    "created_at": "2026-12-03T00:00:00",
+    "due_date": "2026-12-18"
+  },
+  {
+    "work_order_id": "WO-2006",
+    "asset_id": "M-105",
+    "title": "Servo Contactor & Relay Preventive Swap (M-105)",
+    "description": "Scheduled preventive maintenance intervention for Robotic Welding Cell #05 on Line A - Body Joining.",
+    "work_type": "Preventive",
+    "urgency": "Low",
+    "status": "In Progress",
+    "required_parts": [
+      {
+        "part_id": "SP-082",
+        "quantity": 2
+      },
+      {
+        "part_id": "SP-023",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 2.9,
+    "created_at": "2026-11-30T00:00:00",
+    "due_date": "2026-12-19"
+  },
+  {
+    "work_order_id": "WO-2007",
+    "asset_id": "M-106",
+    "title": "Hydraulic Pressure Manifold Overhaul (M-106)",
+    "description": "Scheduled corrective maintenance intervention for Precision Grinding Mill #06 on Line B - Precision Machining.",
+    "work_type": "Corrective",
+    "urgency": "High",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-069",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 5.2,
+    "created_at": "2026-12-12T00:00:00",
+    "due_date": "2026-12-20"
+  },
+  {
+    "work_order_id": "WO-2008",
+    "asset_id": "M-107",
+    "title": "Bearing Housing Thermal Inspection & Repack (M-107)",
+    "description": "Scheduled predictive maintenance intervention for Rotary Screw Air Compressor #07 on Utilities - Compressed Air.",
+    "work_type": "Predictive",
+    "urgency": "Medium",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-077",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-041",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 5.3,
+    "created_at": "2026-12-06T00:00:00",
+    "due_date": "2026-12-18"
+  },
+  {
+    "work_order_id": "WO-2009",
+    "asset_id": "M-108",
+    "title": "Coolant Pump Mechanical Seal Replacement (M-108)",
+    "description": "Scheduled corrective maintenance intervention for Coolant Filtration & Pump Skid #08 on Line B - Precision Machining.",
+    "work_type": "Corrective",
+    "urgency": "High",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-008",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 2.1,
+    "created_at": "2026-11-22T00:00:00",
+    "due_date": "2026-12-16"
+  },
+  {
+    "work_order_id": "WO-2010",
+    "asset_id": "M-109",
+    "title": "Drive Belt Tension Calibration & Replacement (M-109)",
+    "description": "Scheduled preventive maintenance intervention for High-Speed CNC Spindle #09 on Line B - Precision Machining.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-051",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-056",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 5.3,
+    "created_at": "2026-12-08T00:00:00",
+    "due_date": "2026-12-24"
+  },
+  {
+    "work_order_id": "WO-2011",
+    "asset_id": "M-110",
+    "title": "Vibration Sensor Recalibration & Harness Check (M-110)",
+    "description": "Scheduled predictive maintenance intervention for Hydraulic Stamping Press #10 on Line A - Heavy Forming.",
+    "work_type": "Predictive",
+    "urgency": "High",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-045",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 2.0,
+    "created_at": "2026-12-13T00:00:00",
+    "due_date": "2026-12-19"
+  },
+  {
+    "work_order_id": "WO-2012",
+    "asset_id": "M-111",
+    "title": "Cabinet Cooling Blower Filter Service (M-111)",
+    "description": "Scheduled preventive maintenance intervention for Automated Assembly Conveyor #11 on Line C - Final Assembly.",
+    "work_type": "Preventive",
+    "urgency": "Low",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-004",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-099",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 1.9,
+    "created_at": "2026-11-21T00:00:00",
+    "due_date": "2026-12-28"
+  },
+  {
+    "work_order_id": "WO-2013",
+    "asset_id": "M-112",
+    "title": "Servo Contactor & Relay Preventive Swap (M-112)",
+    "description": "Scheduled preventive maintenance intervention for Industrial Chiller & Cooling Tower #12 on Utilities - Plant Cooling.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-089",
+        "quantity": 3
+      }
+    ],
+    "estimated_downtime_hours": 5.4,
+    "created_at": "2026-11-22T00:00:00",
+    "due_date": "2026-12-24"
+  },
+  {
+    "work_order_id": "WO-2014",
+    "asset_id": "M-113",
+    "title": "Hydraulic Pressure Manifold Overhaul (M-113)",
+    "description": "Scheduled corrective maintenance intervention for Robotic Welding Cell #13 on Line A - Body Joining.",
+    "work_type": "Corrective",
+    "urgency": "High",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-104",
+        "quantity": 2
+      },
+      {
+        "part_id": "SP-017",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 4.8,
+    "created_at": "2026-12-11T00:00:00",
+    "due_date": "2026-12-23"
+  },
+  {
+    "work_order_id": "WO-2015",
+    "asset_id": "M-114",
+    "title": "Bearing Housing Thermal Inspection & Repack (M-114)",
+    "description": "Scheduled predictive maintenance intervention for Precision Grinding Mill #14 on Line B - Precision Machining.",
+    "work_type": "Predictive",
+    "urgency": "Medium",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-063",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 5.6,
+    "created_at": "2026-12-10T00:00:00",
+    "due_date": "2026-12-21"
+  },
+  {
+    "work_order_id": "WO-2016",
+    "asset_id": "M-115",
+    "title": "Coolant Pump Mechanical Seal Replacement (M-115)",
+    "description": "Scheduled corrective maintenance intervention for Rotary Screw Air Compressor #15 on Utilities - Compressed Air.",
+    "work_type": "Corrective",
+    "urgency": "Medium",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-071",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-095",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 3.7,
+    "created_at": "2026-11-20T00:00:00",
+    "due_date": "2026-12-23"
+  },
+  {
+    "work_order_id": "WO-2017",
+    "asset_id": "M-116",
+    "title": "Drive Belt Tension Calibration & Replacement (M-116)",
+    "description": "Scheduled preventive maintenance intervention for Coolant Filtration & Pump Skid #16 on Line B - Precision Machining.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-100",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 3.7,
+    "created_at": "2026-11-20T00:00:00",
+    "due_date": "2026-12-24"
+  },
+  {
+    "work_order_id": "WO-2018",
+    "asset_id": "M-117",
+    "title": "Vibration Sensor Recalibration & Harness Check (M-117)",
+    "description": "Scheduled predictive maintenance intervention for High-Speed CNC Spindle #17 on Line B - Precision Machining.",
+    "work_type": "Predictive",
+    "urgency": "Medium",
+    "status": "In Progress",
+    "required_parts": [
+      {
+        "part_id": "SP-094",
+        "quantity": 1
+      },
+      {
+        "part_id": "SP-083",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 2.9,
+    "created_at": "2026-11-29T00:00:00",
+    "due_date": "2026-12-18"
+  },
+  {
+    "work_order_id": "WO-2019",
+    "asset_id": "M-118",
+    "title": "Cabinet Cooling Blower Filter Service (M-118)",
+    "description": "Scheduled preventive maintenance intervention for Hydraulic Stamping Press #18 on Line A - Heavy Forming.",
+    "work_type": "Preventive",
+    "urgency": "Low",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-074",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 1.6,
+    "created_at": "2026-12-03T00:00:00",
+    "due_date": "2026-12-17"
+  },
+  {
+    "work_order_id": "WO-2020",
+    "asset_id": "M-119",
+    "title": "Servo Contactor & Relay Preventive Swap (M-119)",
+    "description": "Scheduled preventive maintenance intervention for Automated Assembly Conveyor #19 on Line C - Final Assembly.",
+    "work_type": "Preventive",
+    "urgency": "Low",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-026",
+        "quantity": 2
+      },
+      {
+        "part_id": "SP-037",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 3.2,
+    "created_at": "2026-11-24T00:00:00",
+    "due_date": "2026-12-26"
+  },
+  {
+    "work_order_id": "WO-2021",
+    "asset_id": "M-120",
+    "title": "Hydraulic Pressure Manifold Overhaul (M-120)",
+    "description": "Scheduled corrective maintenance intervention for Industrial Chiller & Cooling Tower #20 on Utilities - Plant Cooling.",
+    "work_type": "Corrective",
+    "urgency": "Medium",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-020",
+        "quantity": 3
+      }
+    ],
+    "estimated_downtime_hours": 6.2,
+    "created_at": "2026-12-11T00:00:00",
+    "due_date": "2026-12-18"
+  },
+  {
+    "work_order_id": "WO-2022",
+    "asset_id": "M-121",
+    "title": "Bearing Housing Thermal Inspection & Repack (M-121)",
+    "description": "Scheduled predictive maintenance intervention for Robotic Welding Cell #21 on Line A - Body Joining.",
+    "work_type": "Predictive",
+    "urgency": "Low",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-028",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-010",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 5.0,
+    "created_at": "2026-11-23T00:00:00",
+    "due_date": "2026-12-26"
+  },
+  {
+    "work_order_id": "WO-2023",
+    "asset_id": "M-122",
+    "title": "Coolant Pump Mechanical Seal Replacement (M-122)",
+    "description": "Scheduled corrective maintenance intervention for Precision Grinding Mill #22 on Line B - Precision Machining.",
+    "work_type": "Corrective",
+    "urgency": "Low",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-050",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 2.0,
+    "created_at": "2026-12-06T00:00:00",
+    "due_date": "2026-12-21"
+  },
+  {
+    "work_order_id": "WO-2024",
+    "asset_id": "M-123",
+    "title": "Drive Belt Tension Calibration & Replacement (M-123)",
+    "description": "Scheduled preventive maintenance intervention for Rotary Screw Air Compressor #23 on Utilities - Compressed Air.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "In Progress",
+    "required_parts": [
+      {
+        "part_id": "SP-065",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-092",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 3.9,
+    "created_at": "2026-11-27T00:00:00",
+    "due_date": "2026-12-20"
+  },
+  {
+    "work_order_id": "WO-2025",
+    "asset_id": "M-124",
+    "title": "Vibration Sensor Recalibration & Harness Check (M-124)",
+    "description": "Scheduled predictive maintenance intervention for Coolant Filtration & Pump Skid #24 on Line B - Precision Machining.",
+    "work_type": "Predictive",
+    "urgency": "Low",
+    "status": "In Progress",
+    "required_parts": [
+      {
+        "part_id": "SP-045",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 5.0,
+    "created_at": "2026-12-05T00:00:00",
+    "due_date": "2026-12-19"
+  },
+  {
+    "work_order_id": "WO-2026",
+    "asset_id": "M-125",
+    "title": "Cabinet Cooling Blower Filter Service (M-125)",
+    "description": "Scheduled preventive maintenance intervention for High-Speed CNC Spindle #25 on Line B - Precision Machining.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-046",
+        "quantity": 1
+      },
+      {
+        "part_id": "SP-056",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 3.1,
+    "created_at": "2026-11-20T00:00:00",
+    "due_date": "2026-12-23"
+  },
+  {
+    "work_order_id": "WO-2027",
+    "asset_id": "M-101",
+    "title": "Servo Contactor & Relay Preventive Swap (M-101)",
+    "description": "Scheduled preventive maintenance intervention for High-Speed CNC Spindle #01 on Line B - Precision Machining.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-050",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 5.2,
+    "created_at": "2026-12-05T00:00:00",
+    "due_date": "2026-12-26"
+  },
+  {
+    "work_order_id": "WO-2028",
+    "asset_id": "M-102",
+    "title": "Hydraulic Pressure Manifold Overhaul (M-102)",
+    "description": "Scheduled corrective maintenance intervention for Hydraulic Stamping Press #02 on Line A - Heavy Forming.",
+    "work_type": "Corrective",
+    "urgency": "Medium",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-086",
+        "quantity": 1
+      },
+      {
+        "part_id": "SP-076",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 2.6,
+    "created_at": "2026-12-08T00:00:00",
+    "due_date": "2026-12-19"
+  },
+  {
+    "work_order_id": "WO-2029",
+    "asset_id": "M-103",
+    "title": "Bearing Housing Thermal Inspection & Repack (M-103)",
+    "description": "Scheduled predictive maintenance intervention for Automated Assembly Conveyor #03 on Line C - Final Assembly.",
+    "work_type": "Predictive",
+    "urgency": "High",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-052",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 1.7,
+    "created_at": "2026-12-12T00:00:00",
+    "due_date": "2026-12-23"
+  },
+  {
+    "work_order_id": "WO-2030",
+    "asset_id": "M-109",
+    "title": "Coolant Pump Mechanical Seal Replacement (M-109)",
+    "description": "Scheduled corrective maintenance intervention for High-Speed CNC Spindle #09 on Line B - Precision Machining.",
+    "work_type": "Corrective",
+    "urgency": "Medium",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-051",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-056",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 2.0,
+    "created_at": "2026-12-13T00:00:00",
+    "due_date": "2026-12-24"
+  },
+  {
+    "work_order_id": "WO-2031",
+    "asset_id": "M-105",
+    "title": "Drive Belt Tension Calibration & Replacement (M-105)",
+    "description": "Scheduled preventive maintenance intervention for Robotic Welding Cell #05 on Line A - Body Joining.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-082",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 3.7,
+    "created_at": "2026-12-08T00:00:00",
+    "due_date": "2026-12-15"
+  },
+  {
+    "work_order_id": "WO-2032",
+    "asset_id": "M-106",
+    "title": "Vibration Sensor Recalibration & Harness Check (M-106)",
+    "description": "Scheduled predictive maintenance intervention for Precision Grinding Mill #06 on Line B - Precision Machining.",
+    "work_type": "Predictive",
+    "urgency": "Medium",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-069",
+        "quantity": 1
+      },
+      {
+        "part_id": "SP-044",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 3.5,
+    "created_at": "2026-12-11T00:00:00",
+    "due_date": "2026-12-24"
+  },
+  {
+    "work_order_id": "WO-2033",
+    "asset_id": "M-107",
+    "title": "Cabinet Cooling Blower Filter Service (M-107)",
+    "description": "Scheduled preventive maintenance intervention for Rotary Screw Air Compressor #07 on Utilities - Compressed Air.",
+    "work_type": "Preventive",
+    "urgency": "High",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-077",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 5.6,
+    "created_at": "2026-12-04T00:00:00",
+    "due_date": "2026-12-16"
+  },
+  {
+    "work_order_id": "WO-2034",
+    "asset_id": "M-108",
+    "title": "Servo Contactor & Relay Preventive Swap (M-108)",
+    "description": "Scheduled preventive maintenance intervention for Coolant Filtration & Pump Skid #08 on Line B - Precision Machining.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-008",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-034",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 4.5,
+    "created_at": "2026-11-24T00:00:00",
+    "due_date": "2026-12-18"
+  },
+  {
+    "work_order_id": "WO-2035",
+    "asset_id": "M-109",
+    "title": "Hydraulic Pressure Manifold Overhaul (M-109)",
+    "description": "Scheduled corrective maintenance intervention for High-Speed CNC Spindle #09 on Line B - Precision Machining.",
+    "work_type": "Corrective",
+    "urgency": "Low",
+    "status": "Scheduled",
+    "required_parts": [
+      {
+        "part_id": "SP-051",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 3.0,
+    "created_at": "2026-11-25T00:00:00",
+    "due_date": "2026-12-21"
+  },
+  {
+    "work_order_id": "WO-2036",
+    "asset_id": "M-110",
+    "title": "Bearing Housing Thermal Inspection & Repack (M-110)",
+    "description": "Scheduled predictive maintenance intervention for Hydraulic Stamping Press #10 on Line A - Heavy Forming.",
+    "work_type": "Predictive",
+    "urgency": "Medium",
+    "status": "Pending",
+    "required_parts": [
+      {
+        "part_id": "SP-045",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-066",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 6.2,
+    "created_at": "2026-12-07T00:00:00",
+    "due_date": "2026-12-25"
+  },
+  {
+    "work_order_id": "WO-2037",
+    "asset_id": "M-111",
+    "title": "Coolant Pump Mechanical Seal Replacement (M-111)",
+    "description": "Scheduled corrective maintenance intervention for Automated Assembly Conveyor #11 on Line C - Final Assembly.",
+    "work_type": "Corrective",
+    "urgency": "Medium",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-004",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 4.8,
+    "created_at": "2026-12-08T00:00:00",
+    "due_date": "2026-12-18"
+  },
+  {
+    "work_order_id": "WO-2038",
+    "asset_id": "M-112",
+    "title": "Drive Belt Tension Calibration & Replacement (M-112)",
+    "description": "Scheduled preventive maintenance intervention for Industrial Chiller & Cooling Tower #12 on Utilities - Plant Cooling.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-089",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-092",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 2.3,
+    "created_at": "2026-11-30T00:00:00",
+    "due_date": "2026-12-22"
+  },
+  {
+    "work_order_id": "WO-2039",
+    "asset_id": "M-113",
+    "title": "Vibration Sensor Recalibration & Harness Check (M-113)",
+    "description": "Scheduled predictive maintenance intervention for Robotic Welding Cell #13 on Line A - Body Joining.",
+    "work_type": "Predictive",
+    "urgency": "Low",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-104",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 1.7,
+    "created_at": "2026-12-04T00:00:00",
+    "due_date": "2026-12-26"
+  },
+  {
+    "work_order_id": "WO-2040",
+    "asset_id": "M-114",
+    "title": "Cabinet Cooling Blower Filter Service (M-114)",
+    "description": "Scheduled preventive maintenance intervention for Precision Grinding Mill #14 on Line B - Precision Machining.",
+    "work_type": "Preventive",
+    "urgency": "Low",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-063",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-074",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 1.9,
+    "created_at": "2026-12-06T00:00:00",
+    "due_date": "2026-12-19"
+  },
+  {
+    "work_order_id": "WO-2041",
+    "asset_id": "M-115",
+    "title": "Servo Contactor & Relay Preventive Swap (M-115)",
+    "description": "Scheduled preventive maintenance intervention for Rotary Screw Air Compressor #15 on Utilities - Compressed Air.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-071",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 2.1,
+    "created_at": "2026-12-06T00:00:00",
+    "due_date": "2026-12-25"
+  },
+  {
+    "work_order_id": "WO-2042",
+    "asset_id": "M-116",
+    "title": "Hydraulic Pressure Manifold Overhaul (M-116)",
+    "description": "Scheduled corrective maintenance intervention for Coolant Filtration & Pump Skid #16 on Line B - Precision Machining.",
+    "work_type": "Corrective",
+    "urgency": "Medium",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-100",
+        "quantity": 2
+      },
+      {
+        "part_id": "SP-022",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 1.9,
+    "created_at": "2026-12-08T00:00:00",
+    "due_date": "2026-12-27"
+  },
+  {
+    "work_order_id": "WO-2043",
+    "asset_id": "M-117",
+    "title": "Bearing Housing Thermal Inspection & Repack (M-117)",
+    "description": "Scheduled predictive maintenance intervention for High-Speed CNC Spindle #17 on Line B - Precision Machining.",
+    "work_type": "Predictive",
+    "urgency": "Low",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-094",
+        "quantity": 3
+      }
+    ],
+    "estimated_downtime_hours": 5.2,
+    "created_at": "2026-11-25T00:00:00",
+    "due_date": "2026-12-19"
+  },
+  {
+    "work_order_id": "WO-2044",
+    "asset_id": "M-118",
+    "title": "Coolant Pump Mechanical Seal Replacement (M-118)",
+    "description": "Scheduled corrective maintenance intervention for Hydraulic Stamping Press #18 on Line A - Heavy Forming.",
+    "work_type": "Corrective",
+    "urgency": "Low",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-074",
+        "quantity": 1
+      },
+      {
+        "part_id": "SP-032",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 4.9,
+    "created_at": "2026-11-21T00:00:00",
+    "due_date": "2026-12-21"
+  },
+  {
+    "work_order_id": "WO-2045",
+    "asset_id": "M-119",
+    "title": "Drive Belt Tension Calibration & Replacement (M-119)",
+    "description": "Scheduled preventive maintenance intervention for Automated Assembly Conveyor #19 on Line C - Final Assembly.",
+    "work_type": "Preventive",
+    "urgency": "Low",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-026",
+        "quantity": 3
+      }
+    ],
+    "estimated_downtime_hours": 4.2,
+    "created_at": "2026-11-29T00:00:00",
+    "due_date": "2026-12-16"
+  },
+  {
+    "work_order_id": "WO-2046",
+    "asset_id": "M-120",
+    "title": "Vibration Sensor Recalibration & Harness Check (M-120)",
+    "description": "Scheduled predictive maintenance intervention for Industrial Chiller & Cooling Tower #20 on Utilities - Plant Cooling.",
+    "work_type": "Predictive",
+    "urgency": "Medium",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-020",
+        "quantity": 2
+      },
+      {
+        "part_id": "SP-022",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 4.5,
+    "created_at": "2026-12-13T00:00:00",
+    "due_date": "2026-12-16"
+  },
+  {
+    "work_order_id": "WO-2047",
+    "asset_id": "M-121",
+    "title": "Cabinet Cooling Blower Filter Service (M-121)",
+    "description": "Scheduled preventive maintenance intervention for Robotic Welding Cell #21 on Line A - Body Joining.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-028",
+        "quantity": 3
+      }
+    ],
+    "estimated_downtime_hours": 5.7,
+    "created_at": "2026-11-25T00:00:00",
+    "due_date": "2026-12-24"
+  },
+  {
+    "work_order_id": "WO-2048",
+    "asset_id": "M-122",
+    "title": "Servo Contactor & Relay Preventive Swap (M-122)",
+    "description": "Scheduled preventive maintenance intervention for Precision Grinding Mill #22 on Line B - Precision Machining.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-050",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-009",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 4.4,
+    "created_at": "2026-11-19T00:00:00",
+    "due_date": "2026-12-27"
+  },
+  {
+    "work_order_id": "WO-2049",
+    "asset_id": "M-123",
+    "title": "Hydraulic Pressure Manifold Overhaul (M-123)",
+    "description": "Scheduled corrective maintenance intervention for Rotary Screw Air Compressor #23 on Utilities - Compressed Air.",
+    "work_type": "Corrective",
+    "urgency": "Medium",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-065",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 4.1,
+    "created_at": "2026-11-29T00:00:00",
+    "due_date": "2026-12-19"
+  },
+  {
+    "work_order_id": "WO-2050",
+    "asset_id": "M-124",
+    "title": "Bearing Housing Thermal Inspection & Repack (M-124)",
+    "description": "Scheduled predictive maintenance intervention for Coolant Filtration & Pump Skid #24 on Line B - Precision Machining.",
+    "work_type": "Predictive",
+    "urgency": "Medium",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-045",
+        "quantity": 3
+      },
+      {
+        "part_id": "SP-064",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 4.7,
+    "created_at": "2026-11-28T00:00:00",
+    "due_date": "2026-12-16"
+  },
+  {
+    "work_order_id": "WO-2051",
+    "asset_id": "M-125",
+    "title": "Coolant Pump Mechanical Seal Replacement (M-125)",
+    "description": "Scheduled corrective maintenance intervention for High-Speed CNC Spindle #25 on Line B - Precision Machining.",
+    "work_type": "Corrective",
+    "urgency": "Low",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-046",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 3.5,
+    "created_at": "2026-12-03T00:00:00",
+    "due_date": "2026-12-25"
+  },
+  {
+    "work_order_id": "WO-2052",
+    "asset_id": "M-101",
+    "title": "Drive Belt Tension Calibration & Replacement (M-101)",
+    "description": "Scheduled preventive maintenance intervention for High-Speed CNC Spindle #01 on Line B - Precision Machining.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-050",
+        "quantity": 1
+      },
+      {
+        "part_id": "SP-073",
+        "quantity": 2
+      }
+    ],
+    "estimated_downtime_hours": 3.6,
+    "created_at": "2026-11-28T00:00:00",
+    "due_date": "2026-12-19"
+  },
+  {
+    "work_order_id": "WO-2053",
+    "asset_id": "M-102",
+    "title": "Vibration Sensor Recalibration & Harness Check (M-102)",
+    "description": "Scheduled predictive maintenance intervention for Hydraulic Stamping Press #02 on Line A - Heavy Forming.",
+    "work_type": "Predictive",
+    "urgency": "Low",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-086",
+        "quantity": 3
+      }
+    ],
+    "estimated_downtime_hours": 1.7,
+    "created_at": "2026-12-11T00:00:00",
+    "due_date": "2026-12-20"
+  },
+  {
+    "work_order_id": "WO-2054",
+    "asset_id": "M-103",
+    "title": "Cabinet Cooling Blower Filter Service (M-103)",
+    "description": "Scheduled preventive maintenance intervention for Automated Assembly Conveyor #03 on Line C - Final Assembly.",
+    "work_type": "Preventive",
+    "urgency": "Low",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-052",
+        "quantity": 2
+      },
+      {
+        "part_id": "SP-089",
+        "quantity": 1
+      }
+    ],
+    "estimated_downtime_hours": 6.4,
+    "created_at": "2026-12-01T00:00:00",
+    "due_date": "2026-12-28"
+  },
+  {
+    "work_order_id": "WO-2055",
+    "asset_id": "M-109",
+    "title": "Servo Contactor & Relay Preventive Swap (M-109)",
+    "description": "Scheduled preventive maintenance intervention for High-Speed CNC Spindle #09 on Line B - Precision Machining.",
+    "work_type": "Preventive",
+    "urgency": "Medium",
+    "status": "Completed",
+    "required_parts": [
+      {
+        "part_id": "SP-051",
+        "quantity": 3
+      }
+    ],
+    "estimated_downtime_hours": 5.8,
+    "created_at": "2026-11-29T00:00:00",
+    "due_date": "2026-12-21"
+  }
+]

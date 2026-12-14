@@ -1,0 +1,137 @@
+[
+  {
+    "supplier_id": "SUP-01",
+    "name": "Apex Precision Bearings",
+    "region": "Germany",
+    "lead_time_days": 14,
+    "reliability_score": 0.84,
+    "on_time_rate": 0.81,
+    "contact_email": "orders@sup-01.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-02",
+    "name": "HydraFlow Industrial Systems",
+    "region": "USA",
+    "lead_time_days": 8,
+    "reliability_score": 0.92,
+    "on_time_rate": 0.9,
+    "contact_email": "orders@sup-02.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-03",
+    "name": "ThermoAir Cooling Tech",
+    "region": "Japan",
+    "lead_time_days": 10,
+    "reliability_score": 0.95,
+    "on_time_rate": 0.94,
+    "contact_email": "orders@sup-03.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-04",
+    "name": "BeltCore Power Transmission",
+    "region": "India",
+    "lead_time_days": 5,
+    "reliability_score": 0.91,
+    "on_time_rate": 0.89,
+    "contact_email": "orders@sup-04.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-05",
+    "name": "Sensora Metrology GmbH",
+    "region": "Germany",
+    "lead_time_days": 12,
+    "reliability_score": 0.94,
+    "on_time_rate": 0.91,
+    "contact_email": "orders@sup-05.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-06",
+    "name": "Vortex Fluid Dynamics",
+    "region": "USA",
+    "lead_time_days": 9,
+    "reliability_score": 0.89,
+    "on_time_rate": 0.86,
+    "contact_email": "orders@sup-06.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-07",
+    "name": "VoltGuard Automation",
+    "region": "South Korea",
+    "lead_time_days": 7,
+    "reliability_score": 0.93,
+    "on_time_rate": 0.92,
+    "contact_email": "orders@sup-07.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-08",
+    "name": "SKF-Equivalent Precision Co.",
+    "region": "Sweden",
+    "lead_time_days": 11,
+    "reliability_score": 0.96,
+    "on_time_rate": 0.95,
+    "contact_email": "orders@sup-08.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-09",
+    "name": "Bharat Heavy Spares Ltd.",
+    "region": "India",
+    "lead_time_days": 4,
+    "reliability_score": 0.88,
+    "on_time_rate": 0.85,
+    "contact_email": "orders@sup-09.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-10",
+    "name": "Kinetix Servo & Controls",
+    "region": "Taiwan",
+    "lead_time_days": 9,
+    "reliability_score": 0.91,
+    "on_time_rate": 0.88,
+    "contact_email": "orders@sup-10.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-11",
+    "name": "Nordic Seal & Filter AB",
+    "region": "Finland",
+    "lead_time_days": 13,
+    "reliability_score": 0.9,
+    "on_time_rate": 0.87,
+    "contact_email": "orders@sup-11.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-12",
+    "name": "Midwest Motion Components",
+    "region": "USA",
+    "lead_time_days": 6,
+    "reliability_score": 0.94,
+    "on_time_rate": 0.93,
+    "contact_email": "orders@sup-12.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-13",
+    "name": "Osaka Rotary Equipment",
+    "region": "Japan",
+    "lead_time_days": 11,
+    "reliability_score": 0.95,
+    "on_time_rate": 0.93,
+    "contact_email": "orders@sup-13.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-14",
+    "name": "EuroDrive Mechanicals",
+    "region": "Italy",
+    "lead_time_days": 10,
+    "reliability_score": 0.87,
+    "on_time_rate": 0.84,
+    "contact_email": "orders@sup-14.industrial-supply.example"
+  },
+  {
+    "supplier_id": "SUP-15",
+    "name": "Tata Industrial Supply Hub",
+    "region": "India",
+    "lead_time_days": 3,
+    "reliability_score": 0.97,
+    "on_time_rate": 0.96,
+    "contact_email": "orders@sup-15.industrial-supply.example"
+  }
+]
