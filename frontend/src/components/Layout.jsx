@@ -18,6 +18,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import { api } from '../services/api'
+import BackendWakeScreen from './BackendWakeScreen'
 
 const MENU_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -117,8 +118,8 @@ export default function Layout({ children }) {
       >
         {/* Brand Header */}
         <div
-          className={`px-5 pt-5 pb-4 flex ${
-            collapsed ? 'flex-col items-center gap-3' : 'items-center justify-between'
+          className={`relative px-5 pt-5 pb-4 flex ${
+            collapsed ? 'flex-col items-center gap-3' : 'items-center justify-center'
           }`}
         >
           <NavLink
@@ -127,10 +128,17 @@ export default function Layout({ children }) {
             title="Back to Landing Page"
           >
             <div className="w-9 h-9 rounded-lg bg-white p-1 flex items-center justify-center shadow-sm shrink-0">
-              <img src="/maintai-logo.png" alt="MaintAI Logo" className="w-full h-full object-contain" />
+              <img src="/maintai-logo.png" alt="MaintAI" className="w-full h-full object-contain" />
             </div>
             {!collapsed && (
-              <span className="text-[17px] font-bold tracking-tight text-white">MaintAI</span>
+              <div className="min-w-0">
+                <div className="text-[15px] font-bold leading-tight tracking-tight text-white">MaintAI</div>
+                <div className="text-[10px] leading-tight text-slate-400">
+                  Maintenance
+                  <br />
+                  Intelligence
+                </div>
+              </div>
             )}
           </NavLink>
           <button
@@ -138,7 +146,9 @@ export default function Layout({ children }) {
             onClick={toggleCollapsed}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className={`hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer ${
+              collapsed ? '' : 'absolute right-8 top-1/2 -translate-y-1/2'
+            }`}
           >
             <PanelLeft className="w-4 h-4" />
           </button>
@@ -307,7 +317,10 @@ export default function Layout({ children }) {
           </div>
         </header>
 
-        <main className="maintai-main flex-1 w-full p-4 sm:p-6">{children}</main>
+        <main className="maintai-main relative flex-1 w-full p-4 sm:p-6">
+          {location.pathname === '/dashboard' && <BackendWakeScreen />}
+          {children}
+        </main>
       </div>
     </div>
   )
@@ -322,18 +335,15 @@ function SidebarLink({ to, label, Icon, collapsed }) {
       className={({ isActive }) =>
         `relative flex items-center ${
           collapsed ? 'lg:justify-center px-2.5' : 'gap-3 px-3'
-        } py-2 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap ${
+        } py-2 rounded-xl text-[13px] font-medium transition-colors whitespace-nowrap ${
           isActive
-            ? 'text-[#d4f24b] bg-white/[0.04]'
+            ? 'text-[#222321] bg-white shadow-sm'
             : 'text-[#9b9e95] hover:text-white hover:bg-white/[0.04]'
         }`
       }
     >
       {({ isActive }) => (
         <>
-          {isActive && (
-            <span className="hidden lg:block absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#d4f24b]" />
-          )}
           <Icon className="w-4 h-4 shrink-0" />
           <span className={collapsed ? 'lg:hidden' : ''}>{label}</span>
         </>
