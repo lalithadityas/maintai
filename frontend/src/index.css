@@ -27,6 +27,34 @@
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+.stat-skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-skeleton::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  transform: translateX(-100%);
+  animation: stat-skeleton-sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes stat-skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-skeleton::after {
+    animation: none;
+    transform: none;
+    opacity: 0.35;
+  }
+}
+
 .maintai-shell {
   background: #222321;
   color: #292b26;
