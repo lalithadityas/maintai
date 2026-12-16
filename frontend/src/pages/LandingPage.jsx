@@ -16,25 +16,40 @@ import {
 } from 'lucide-react'
 import { api } from '../services/api'
 
-const SAMPLE_PROMPTS = [
-  'Explain why machine M-104 is critical.',
+const COPILOT_SHORTCUTS = [
+  'Summarize the current manufacturing risk.',
   'What should we reorder today?',
-  'What happens if supplier lead time increases by seven days?',
+  'What happens if supplier lead time increases by 7 days?',
+  'Explain why machine M-104 is critical.',
 ]
+
+let landingDataRequest
+
+function fetchLandingData() {
+  if (!landingDataRequest) {
+    landingDataRequest = api
+      .getDashboard()
+      .then(async (dashboard) => ({
+        dashboard,
+        metrics: dashboard.model_metrics ?? (await api.getModelMetrics()),
+      }))
+      .finally(() => {
+        landingDataRequest = null
+      })
+  }
+
+  return landingDataRequest
+}
 
 export default function LandingPage() {
   const [dashboard, setDashboard] = useState(null)
   const [metrics, setMetrics] = useState(null)
   const [backendOnline, setBackendOnline] = useState(null)
 
-  const [selectedPrompt, setSelectedPrompt] = useState(SAMPLE_PROMPTS[0])
-  const [copilotRes, setCopilotRes] = useState(null)
-  const [copilotLoading, setCopilotLoading] = useState(false)
-
   useEffect(() => {
     let active = true
-    Promise.all([api.getDashboard(), api.getModelMetrics()])
-      .then(([d, m]) => {
+    fetchLandingData()
+      .then(({ dashboard: d, metrics: m }) => {
         if (!active) return
         setDashboard(d)
         setMetrics(m)
@@ -48,23 +63,6 @@ export default function LandingPage() {
     }
   }, [])
 
-  const runSampleCopilot = async (question) => {
-    setSelectedPrompt(question)
-    setCopilotLoading(true)
-    try {
-      const res = await api.postCopilot(question)
-      setCopilotRes(res)
-    } catch {
-      setCopilotRes(null)
-    } finally {
-      setCopilotLoading(false)
-    }
-  }
-
-  useEffect(() => {
-    runSampleCopilot(SAMPLE_PROMPTS[0])
-  }, [])
-
   const kpis = dashboard?.kpis || {}
   const rf = metrics?.demand_forecaster || {}
   const iso = metrics?.anomaly_detector || {}
@@ -74,10 +72,10 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-[#0b0c0a] text-white selection:bg-[#9af835]/40 selection:text-[#0b0c0a]">
-      {/* Top White Curved Hero Canvas (Creatix Theme) */}
-      <div className="bg-white text-[#111210] rounded-b-[40px] sm:rounded-b-[52px] shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
-        {/* 3-Zone FORGE-Style Navbar (Brand Left + Floating Pill Center + Dual Pill CTAs Right) */}
-        <header className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 pt-5 pb-2 flex items-center justify-between gap-4">
+      {/* White Hero Canvas */}
+      <div className="bg-white text-[#111210]">
+        {/* Standard Navbar */}
+        <header className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-4 flex items-center justify-between gap-4">
           {/* Left: Logo + Level MAINTAI */}
           <Link to="/" className="inline-flex items-center gap-2.5 group shrink-0">
             <span className="w-8 h-8 rounded-xl bg-[#9af835] p-1 grid place-items-center shrink-0 transition-transform group-hover:scale-105 shadow-sm">
@@ -92,35 +90,35 @@ export default function LandingPage() {
             </span>
           </Link>
 
-          {/* Center: Floating Dark Pill Nav */}
-          <nav className="hidden md:flex items-center gap-1 rounded-full bg-[#171815] border border-black/10 p-1.5 shadow-[0_10px_28px_rgba(0,0,0,0.14)]">
+          {/* Center: Standard Text Navigation */}
+          <nav className="hidden md:flex items-center gap-7">
             <a
               href="#"
-              className="px-4 py-1.5 rounded-full bg-[#2b2d28] text-white text-xs font-semibold transition-colors"
+              className="text-sm font-semibold text-[#111210] transition-colors"
             >
               Home
             </a>
             <a
               href="#architecture"
-              className="px-4 py-1.5 rounded-full text-[#9ca096] hover:text-white text-xs font-medium transition-colors"
+              className="text-sm font-medium text-[#62665d] hover:text-[#111210] transition-colors"
             >
               ML Models
             </a>
             <a
               href="#workflow"
-              className="px-4 py-1.5 rounded-full text-[#9ca096] hover:text-white text-xs font-medium transition-colors"
+              className="text-sm font-medium text-[#62665d] hover:text-[#111210] transition-colors"
             >
               Decision Loop
             </a>
             <a
               href="#modules"
-              className="px-4 py-1.5 rounded-full text-[#9ca096] hover:text-white text-xs font-medium transition-colors"
+              className="text-sm font-medium text-[#62665d] hover:text-[#111210] transition-colors"
             >
               Modules
             </a>
             <Link
               to="/simulator"
-              className="px-4 py-1.5 rounded-full text-[#9ca096] hover:text-white text-xs font-medium transition-colors"
+              className="text-sm font-medium text-[#62665d] hover:text-[#111210] transition-colors"
             >
               Simulator
             </Link>
@@ -147,10 +145,7 @@ export default function LandingPage() {
         <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 pt-12 pb-16 sm:pt-16 sm:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#d6f5a3] bg-[#f1fce0] text-[11px] font-semibold text-[#2d5902]">
-                <Sparkles className="w-3.5 h-3.5 text-[#5bb308]" />
-                <span>Industrial Spare-Parts & Maintenance Intelligence</span>
-              </div>
+              
 
               <h1 className="font-editorial-display text-4xl sm:text-5xl lg:text-[4rem] font-normal leading-[1.03] text-[#111210]">
                 Anticipate spare-part shortages{' '}
@@ -188,21 +183,25 @@ export default function LandingPage() {
               {/* Live Grounded Proof Strip */}
               <div className="pt-6 border-t border-[#e5e7e1] grid grid-cols-2 sm:grid-cols-4 gap-5">
                 <EditorialStat
+                  loading={backendOnline === null}
                   value={kpis.total_spare_parts ?? '—'}
                   label="Tracked Spare SKUs"
                   sub={kpis.critical_shortages != null ? `${kpis.critical_shortages} critical shortages` : 'Loading live...'}
                 />
                 <EditorialStat
+                  loading={backendOnline === null}
                   value={rf.mae ?? '—'}
                   label="RF Demand MAE"
                   sub={rf.baseline_mae ? `vs ${rf.baseline_mae} 7d MA` : 'Chronological test'}
                 />
                 <EditorialStat
+                  loading={backendOnline === null}
                   value={iso.recall != null ? `${(iso.recall * 100).toFixed(0)}%` : '—'}
                   label="Anomaly Recall"
                   sub="IsolationForest probe"
                 />
                 <EditorialStat
+                  loading={backendOnline === null}
                   value={kpis.pending_maintenance_jobs ?? '—'}
                   label="Active Work Orders"
                   sub={kpis.blocked_by_parts != null ? `${kpis.blocked_by_parts} parts-blocked` : 'Live queue'}
@@ -212,77 +211,56 @@ export default function LandingPage() {
 
             {/* Right: Live Copilot Preview Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-[#e3e5de] bg-[#0e100d] text-white shadow-[0_18px_46px_rgba(11,12,10,0.18)] overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-white/10 bg-[#141612] flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Bot className="w-4 h-4 text-[#9af835]" />
-                    <span className="text-xs font-semibold">Live Python AI Copilot</span>
-                  </div>
-                  <span className="font-mono-tech text-[10px] px-2.5 py-0.5 rounded-full bg-[#9af835]/15 text-[#9af835]">
-                    POST /api/copilot
-                  </span>
-                </div>
-
-                <div className="p-5 space-y-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {SAMPLE_PROMPTS.map((prompt) => {
-                      const active = selectedPrompt === prompt
-                      return (
-                        <button
-                          key={prompt}
-                          type="button"
-                          onClick={() => runSampleCopilot(prompt)}
-                          className={`text-left px-3 py-1.5 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${
-                            active
-                              ? 'bg-[#9af835] text-[#0b0c0a] border-[#9af835] font-semibold'
-                              : 'bg-white/[0.04] text-[#b8bbb2] border-white/10 hover:border-[#9af835]/60 hover:text-white'
-                          }`}
-                        >
-                          {prompt}
-                        </button>
-                      )
-                    })}
+              <div className="relative overflow-hidden rounded-[30px] border border-[#2e302b] bg-[#0e100d] text-white shadow-[0_20px_55px_rgba(11,12,10,0.25)]">
+                <div className="relative p-5 sm:p-6 space-y-4">
+                  <div className="mx-auto w-fit">
+                    <div className="w-12 h-12 p-1.5">
+                      <img src="/maintai-logo.png" alt="MaintAI" className="w-full h-full object-contain" />
+                    </div>
                   </div>
 
-                  <div className="rounded-2xl border border-white/10 bg-[#171915] p-4 min-h-[210px] flex flex-col justify-between">
-                    {copilotLoading ? (
-                      <div className="text-xs text-[#a5a89f] animate-pulse my-auto">
-                        Querying RandomForest forecasts, IsolationForest scores, and inventory engine...
-                      </div>
-                    ) : copilotRes ? (
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between">
-                          <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9af835] font-semibold">
-                            Intent: {copilotRes.intent?.replace(/_/g, ' ')}
-                          </span>
-                        </div>
-                        <p className="text-xs leading-relaxed text-[#e4e6df] whitespace-pre-line line-clamp-6">
-                          {copilotRes.answer}
-                        </p>
-                        {copilotRes.recommended_actions?.[0] && (
-                          <div className="pt-2.5 border-t border-white/10 text-[11px] text-[#9af835] font-medium">
-                            Next step: {copilotRes.recommended_actions[0]}
-                          </div>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="text-xs text-[#a5a89f] my-auto">
-                        Start the FastAPI backend at <span className="font-mono-tech text-white">127.0.0.1:8000</span> to see live copilot reasoning here.
-                      </div>
-                    )}
+                  <div className="text-center">
+                    <p className="text-sm font-medium text-[#aeb4b6]">
+                      {getTimeGreeting()}
+                    </p>
+                    <h3 className="font-editorial text-[25px] leading-tight text-white mt-1">
+                      How can I help you?
+                    </h3>
+                    <p className="mt-2 text-[11px] leading-relaxed text-[#aeb4b6]">
+                      Ask full questions or quick shorthand queries like{' '}
+                      <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono-tech text-[#e9eeee]">m104</code>,{' '}
+                      <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono-tech text-[#e9eeee]">sp1 30d</code>, or{' '}
+                      <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono-tech text-[#e9eeee]">+7d</code>.
+                    </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-[11px] text-[#8d9087]">
-                      Supports shorthand queries like <span className="font-mono-tech text-white">m104</span>, <span className="font-mono-tech text-white">sp1</span>, <span className="font-mono-tech text-white">+7d</span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {COPILOT_SHORTCUTS.map((question) => (
+                      <Link
+                        key={question}
+                        to="/copilot"
+                        state={{ initialQuestion: question }}
+                        className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-left transition-colors hover:border-[#9af835]/50 hover:bg-[#171915]"
+                      >
+                        <span className="block text-[11px] font-semibold leading-relaxed text-white">{question}</span>
+                      </Link>
+                    ))}
+                  </div>
+
+                  <Link
+                    to="/copilot"
+                    className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#171915] px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.2)] transition-colors hover:border-[#9af835]/50"
+                  >
+                    <span className="text-xs text-[#858d93]">Ask me anything...</span>
+                    <span className="w-8 h-8 rounded-full bg-[#9af835] grid place-items-center">
+                      <ArrowRight className="w-4 h-4 text-[#0b0c0a]" />
                     </span>
-                    <Link
-                      to="/copilot"
-                      className="text-xs font-semibold text-[#9af835] hover:underline inline-flex items-center gap-1"
-                    >
-                      Full Copilot <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
+                  </Link>
+
+                  <p className="flex items-center justify-center gap-2 text-center text-[10px] leading-relaxed text-[#8d9087]">
+                    <img src="/maintai-full-logo.png" alt="MaintAI" className="h-4 w-[58px] object-contain" />
+                                        <span>Live RandomForest, IsolationForest & decision-engine reasoning</span>
+                  </p>
                 </div>
               </div>
             </div>
@@ -533,12 +511,32 @@ export default function LandingPage() {
   )
 }
 
-function EditorialStat({ value, label, sub }) {
+function getTimeGreeting() {
+  const hour = new Date().getHours()
+  if (hour < 12) return 'Good Morning'
+  if (hour < 17) return 'Good Afternoon'
+  if (hour < 21) return 'Good Evening'
+  return 'Good Night'
+}
+
+function EditorialStat({ value, label, sub, loading }) {
   return (
     <div>
-      <div className="font-editorial text-2xl sm:text-3xl font-normal text-[#111210]">{value}</div>
+      {loading ? (
+        <div className="h-9 flex items-center" aria-label="Loading statistic">
+          <span className="stat-skeleton block h-6 w-16 rounded bg-[#e8ebe3]" />
+        </div>
+      ) : (
+        <div className="font-editorial text-2xl sm:text-3xl font-normal text-[#111210]">{value}</div>
+      )}
       <div className="text-xs font-semibold text-[#111210] mt-0.5">{label}</div>
-      <div className="text-[11px] text-[#666962]">{sub}</div>
+      {loading ? (
+        <div className="h-4 flex items-center" aria-hidden="true">
+          <span className="stat-skeleton block h-2.5 w-20 rounded bg-[#eef0ea]" />
+        </div>
+      ) : (
+        <div className="text-[11px] text-[#666962]">{sub}</div>
+      )}
     </div>
   )
 }

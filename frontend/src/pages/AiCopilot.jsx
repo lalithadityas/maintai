@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowUp,
   Check,
@@ -25,7 +26,7 @@ const STARTER_CARDS = [
   {
     title: 'Prioritize maintenance queue',
     subtitle: 'Ranked work orders & parts availability',
-    prompt: 'Which maintenance jobs should be prioritized?',
+    prompt: 'Which work orders should be prioritized?',
   },
   {
     title: 'Simulate +7d supplier delay',
@@ -47,6 +48,8 @@ const QUICK_CHIPS = [
 ]
 
 export default function AiCopilot() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -57,6 +60,7 @@ export default function AiCopilot() {
   const bottomRef = useRef(null)
   const textareaRef = useRef(null)
   const streamTimerRef = useRef(null)
+  const initialQuestionHandledRef = useRef(false)
 
   useEffect(() => {
     return () => {
@@ -146,6 +150,21 @@ export default function AiCopilot() {
     }
   }
 
+  useEffect(() => {
+    textareaRef.current?.focus()
+
+    const initialQuestion = location.state?.initialQuestion
+    if (
+      !initialQuestionHandledRef.current &&
+      typeof initialQuestion === 'string' &&
+      initialQuestion.trim()
+    ) {
+      initialQuestionHandledRef.current = true
+      navigate(location.pathname, { replace: true, state: null })
+      sendQuestion(initialQuestion)
+    }
+  }, [location.key])
+
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault()
@@ -172,37 +191,6 @@ export default function AiCopilot() {
 
   return (
     <div className="flex flex-col h-[calc(100vh-126px)] min-h-[560px] max-w-4xl mx-auto">
-      {/* Compact Top Chat Bar */}
-      <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#e6e8e1] shrink-0">
-        <div className="flex items-center gap-2.5">
-          <span className="w-7 h-7 rounded-lg bg-[#222321] grid place-items-center">
-            <Sparkles className="w-3.5 h-3.5 text-[#d4f24b]" />
-          </span>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-[#222321]">MaintAI Copilot</span>
-              <span className="px-2 py-0.5 rounded-full bg-[#f0f6d2] border border-[#dce8ae] text-[10px] font-semibold text-[#60770e]">
-                Local ML Grounded
-              </span>
-            </div>
-            <p className="text-[11px] text-[#777c72]">
-              Live RandomForest, IsolationForest & decision-engine reasoning
-            </p>
-          </div>
-        </div>
-
-        {messages.length > 0 && (
-          <button
-            type="button"
-            onClick={resetChat}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#e3e5de] bg-white hover:bg-[#f4f5f0] text-xs font-medium text-[#222321] cursor-pointer transition-colors"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            New Chat
-          </button>
-        )}
-      </div>
-
       {error && (
         <div className="pt-3 shrink-0">
           <ErrorBanner error={error} />
@@ -223,7 +211,7 @@ export default function AiCopilot() {
                 />
               </div>
               <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#222321]">
-                How can I help with plant operations today?
+                How can I help with maintainence operations today?
               </h2>
               <p className="text-xs text-[#666962] max-w-md mx-auto">
                 Ask full questions or quick shorthand queries like{' '}
@@ -263,6 +251,16 @@ export default function AiCopilot() {
         ) : (
           /* Active Chat Messages */
           <div className="max-w-3xl mx-auto space-y-6">
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={resetChat}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#e3e5de] bg-white hover:bg-[#f4f5f0] text-xs font-medium text-[#222321] cursor-pointer transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                New Chat
+              </button>
+            </div>
             {messages.map((m, idx) =>
               m.role === 'user' ? (
                 <div key={idx} className="flex justify-end">
@@ -444,6 +442,17 @@ export default function AiCopilot() {
             </button>
           </div>
         </form>
+        <div className="flex items-center justify-center gap-1.5 pt-3 text-[11px] text-[#858a80]">
+          <img
+            src="/maintai-full-logo.png"
+            alt="MaintAI"
+            className="h-4 w-[58px] object-contain"
+          />
+          <span className="font-mono-tech font-semibold text-[#60770e]">
+            AI
+          </span>
+          <span>Live RandomForest, IsolationForest &amp; decision-engine reasoning</span>
+        </div>
       </div>
     </div>
   )
