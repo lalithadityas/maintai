@@ -42,6 +42,12 @@ export const api = {
     client.post('/api/anomaly-detection', payload).then((r) => r.data),
   postSimulate: (payload) =>
     client.post('/api/simulate', payload).then((r) => r.data),
-  postCopilot: (question) =>
-    client.post('/api/copilot', { question }).then((r) => r.data),
+  postCopilot: (question, files = []) => {
+    const formData = new FormData()
+    formData.append('question', question)
+    files.forEach((file) => formData.append('files', file))
+    return client
+      .post('/api/copilot', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+      .then((r) => r.data)
+  },
 }
