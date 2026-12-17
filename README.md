@@ -337,6 +337,7 @@ Response (`AnomalyDetectionResponse`):
    ```
    - Backend API: `http://127.0.0.1:8000`
    - Swagger Docs: `http://127.0.0.1:8000/docs`
+   - Copilot attachments support TXT, MD, CSV, and text-based PDFs. Images use local OCR and require the Tesseract executable on `PATH`; image analysis is limited to recognized text. The current rule-based Copilot searches extracted text by keyword and does not provide free-form document or visual understanding. Uploaded files are not persisted by the application.
    - **First-Startup Behavior:** `ml-service/artifacts/*.joblib` files are excluded from Git. On first launch, `app/main.py` checks `artifacts/`; if missing, it automatically trains `RandomForestRegressor` and `IsolationForest` on `datasets/` and saves both `.joblib` bundles locally (~15–20 seconds). Subsequent restarts load the saved `.joblib` files directly.
 
 3. **Configure frontend environment and start Vite (`frontend`)**

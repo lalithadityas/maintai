@@ -108,11 +108,11 @@ export default function Layout({ children }) {
   }
 
   return (
-    <div className="maintai-shell min-h-screen flex flex-col lg:flex-row bg-[#222321] text-slate-900">
+    <div className="maintai-shell h-dvh overflow-hidden flex flex-col lg:flex-row bg-[#222321] text-slate-900">
       {/* Dark Charcoal Sidebar */}
       <aside
         data-collapsed={collapsed ? 'true' : 'false'}
-        className={`w-full shrink-0 bg-[#222321] flex flex-col text-slate-300 transition-[width] duration-200 ${
+        className={`w-full shrink-0 bg-[#222321] flex flex-col text-slate-300 transition-[width] duration-200 lg:h-full lg:min-h-0 lg:overflow-hidden ${
           collapsed ? 'lg:w-[92px]' : 'lg:w-[244px]'
         }`}
       >
@@ -155,7 +155,7 @@ export default function Layout({ children }) {
         </div>
 
         {/* Navigation Groups */}
-        <nav className="px-3 py-2 flex lg:flex-col gap-5 overflow-x-auto lg:overflow-visible">
+        <nav className="px-3 py-2 flex lg:flex-1 lg:min-h-0 lg:flex-col gap-5 overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto">
           <div>
             {!collapsed && (
               <div className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500 hidden lg:block">
@@ -186,7 +186,7 @@ export default function Layout({ children }) {
         </nav>
 
         {/* Bottom White ML Engine Card + User Profile */}
-        <div className="mt-auto p-4 hidden lg:flex flex-col gap-4">
+        <div className="mt-auto shrink-0 p-4 hidden lg:flex flex-col gap-4">
           {!collapsed ? (
             <div className="rounded-2xl bg-white p-4 text-slate-900 shadow-lg">
               <div className="flex items-center gap-2.5">
@@ -257,14 +257,14 @@ export default function Layout({ children }) {
       </aside>
 
       {/* Rounded White Workspace Container */}
-      <div className="maintai-workspace flex-1 flex flex-col min-w-0">
+      <div className="maintai-workspace flex-1 flex flex-col min-w-0 min-h-0">
         {/* Clean Single-Row Top Bar */}
-        <header className="dashboard-topbar min-h-[70px] px-5 sm:px-7 border-b border-[#eceee7] flex items-center justify-between gap-4">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#222321] truncate">
+        <header className="dashboard-topbar min-h-[70px] shrink-0 px-3 sm:px-7 py-2 border-b border-[#eceee7] flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+          <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-[#222321] truncate">
             {pageTitle}
           </h1>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
             <form
               onSubmit={handleQuickSearch}
               className="dashboard-search hidden md:flex items-center gap-2 h-10 w-56 lg:w-72 px-3.5 rounded-xl"
@@ -317,7 +317,7 @@ export default function Layout({ children }) {
           </div>
         </header>
 
-        <main className="maintai-main relative flex-1 w-full p-4 sm:p-6">
+        <main className={`maintai-main relative flex-1 min-h-0 w-full p-3 sm:p-6 ${location.pathname === '/copilot' ? 'copilot-main' : ''}`}>
           {location.pathname === '/dashboard' && <BackendWakeScreen />}
           {children}
         </main>
