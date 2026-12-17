@@ -64,6 +64,7 @@ const QUICK_CHIPS = [
 const ATTACHMENT_ACCEPT = '.txt,.md,.csv,.pdf,.png,.jpg,.jpeg,.webp'
 const MAX_ATTACHMENT_COUNT = 5
 const MAX_ATTACHMENT_SIZE = 5 * 1024 * 1024
+const MAX_TOTAL_ATTACHMENT_SIZE = 10 * 1024 * 1024
 
 export default function AiCopilot() {
   const location = useLocation()
@@ -221,13 +222,23 @@ export default function AiCopilot() {
       existing.add(key)
       return true
     })
-    const availableSlots = Math.max(0, MAX_ATTACHMENT_COUNT - attachments.length)
-    const filesToAdd = uniqueFiles.slice(0, availableSlots)
+    let totalSize = attachments.reduce((sum, file) => sum + file.size, 0)
+    const filesToAdd = []
+    for (const file of uniqueFiles) {
+      if (
+        attachments.length + filesToAdd.length >= MAX_ATTACHMENT_COUNT ||
+        totalSize + file.size > MAX_TOTAL_ATTACHMENT_SIZE
+      ) {
+        continue
+      }
+      filesToAdd.push(file)
+      totalSize += file.size
+    }
 
     setAttachments((prev) => [...prev, ...filesToAdd])
-    if (invalidFiles.length || uniqueFiles.length > availableSlots) {
+    if (invalidFiles.length || filesToAdd.length < uniqueFiles.length) {
       setAttachmentNotice(
-        `Supported: TXT, MD, CSV, PDF, PNG, JPG, WEBP; up to ${MAX_ATTACHMENT_COUNT} files and 5 MB each. Invalid or excess selections were skipped.`,
+        `Supported: TXT, MD, CSV, PDF, PNG, JPG, WEBP; up to ${MAX_ATTACHMENT_COUNT} files, 5 MB each, and 10 MB total. Invalid or excess selections were skipped.`,
       )
     } else {
       setAttachmentNotice('')
