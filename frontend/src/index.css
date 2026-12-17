@@ -27,6 +27,15 @@
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+.copilot-scroll-area {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.copilot-scroll-area::-webkit-scrollbar {
+  display: none;
+}
+
 .stat-skeleton {
   position: relative;
   overflow: hidden;
@@ -75,8 +84,9 @@
 
 .maintai-workspace {
   margin: 8px;
-  height: calc(100vh - 16px);
+  flex: 1 1 0%;
   min-height: 0;
+  min-width: 0;
   overflow: hidden;
   border: 1px solid #e8e9e4;
   border-radius: 24px;
@@ -146,6 +156,23 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+.maintai-main.copilot-main {
+  overflow: hidden;
+}
+
+.maintai-main.copilot-main .copilot-composer textarea.copilot-input,
+.maintai-main.copilot-main .copilot-composer textarea.copilot-input:focus {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  caret-color: #d4f24b;
+}
+
+.maintai-main.copilot-main .copilot-composer textarea.copilot-input::placeholder {
+  color: #858a80 !important;
+  -webkit-text-fill-color: #858a80 !important;
 }
 
 .maintai-main .industrial-card {
