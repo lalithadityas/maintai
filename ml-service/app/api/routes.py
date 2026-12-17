@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
+from pathlib import PurePosixPath
 from typing import Dict, List, Optional
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 
 from app.data_generator import CATEGORIES, save_work_orders
 from app.schemas import (
     AnomalyDetectionRequest,
     AnomalyDetectionResponse,
-    CopilotRequest,
     CopilotResponse,
     ForecastRequest,
     ForecastResponse,
@@ -20,6 +20,15 @@ from app.schemas import (
 from app.services.inventory_engine import evaluate_inventory
 from app.services.maintenance_engine import evaluate_maintenance
 from app.services.scenario_engine import run_simulation
+from app.services.attachment_processing import (
+    MAX_ATTACHMENT_BYTES,
+    MAX_ATTACHMENT_COUNT,
+    MAX_EXTRACTED_CHARACTERS,
+    MAX_TOTAL_ATTACHMENT_BYTES,
+    AttachmentProcessingError,
+    analyze_attachment_text,
+    extract_attachment_text,
+)
 
 router = APIRouter(prefix="/api", tags=["MaintAI"])
 
@@ -445,8 +454,55 @@ def simulate_scenario(payload: ScenarioSimulationRequest, request: Request) -> D
 
 
 @router.post("/copilot", response_model=CopilotResponse, summary="Ask the context-aware Python AI Copilot")
-def ask_copilot(payload: CopilotRequest, request: Request) -> CopilotResponse:
+async def ask_copilot(
+    request: Request,
+    question: str = Form(..., min_length=1, max_length=1000),
+    files: Optional[List[UploadFile]] = File(default=None),
+) -> CopilotResponse:
+    question = question.strip()
+    if not question:
+        raise HTTPException(status_code=422, detail="Question cannot be blank.")
+
+    attachments = []
+    total_bytes = 0
+    total_extracted_characters = 0
+    for uploaded_file in files or []:
+        if len(attachments) >= MAX_ATTACHMENT_COUNT:
+            raise HTTPException(
+                status_code=413,
+                detail=f"A maximum of {MAX_ATTACHMENT_COUNT} files can be attached.",
+            )
+        content = await uploaded_file.read(MAX_ATTACHMENT_BYTES + 1)
+        if len(content) > MAX_ATTACHMENT_BYTES:
+            raise HTTPException(
+                status_code=413,
+                detail=f"{uploaded_file.filename or 'Attachment'} exceeds the 5 MB per-file limit.",
+            )
+        total_bytes += len(content)
+        if total_bytes > MAX_TOTAL_ATTACHMENT_BYTES:
+            raise HTTPException(status_code=413, detail="Attachments exceed the 10 MB combined limit.")
+
+        filename = PurePosixPath((uploaded_file.filename or "attachment").replace("\\", "/")).name
+        try:
+            extracted_text = extract_attachment_text(filename, content)
+        except AttachmentProcessingError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+        total_extracted_characters += len(extracted_text)
+        if total_extracted_characters > MAX_EXTRACTED_CHARACTERS:
+            raise HTTPException(
+                status_code=413,
+                detail=f"Extracted attachment text exceeds the {MAX_EXTRACTED_CHARACTERS}-character limit.",
+            )
+        attachments.append({"filename": filename, "text": extracted_text})
+
     st = request.app.state
+    if attachments:
+        return CopilotResponse(
+            question=question,
+            intent="attachment_keyword_search",
+            answer=analyze_attachment_text(question, attachments),
+        )
+
     ctx = _get_state_eval(request)
     copilot_context = {
         "inventory_eval": ctx["inv_eval"],
@@ -464,5 +520,5 @@ def ask_copilot(payload: CopilotRequest, request: Request) -> CopilotResponse:
             "anomaly_detector": st.anomaly_detector.metrics,
         },
     }
-    response = st.copilot.answer(payload.question, copilot_context)
+    response = st.copilot.answer(question, copilot_context)
     return CopilotResponse(**response)
