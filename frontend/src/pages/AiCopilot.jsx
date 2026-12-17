@@ -401,7 +401,7 @@ export default function AiCopilot() {
             e.preventDefault()
             sendQuestion()
           }}
-          className="rounded-[22px] border border-[#dcded6] bg-white shadow-[0_6px_24px_rgba(34,35,33,0.06)] focus-within:border-[#222321]/50 transition-colors p-2.5 pl-4"
+          className="rounded-[22px] border border-[#343730] bg-[#11130f] shadow-[0_8px_28px_rgba(12,14,10,0.16)] focus-within:border-[#748a1d] transition-colors p-2.5 pl-4"
         >
           <textarea
             ref={textareaRef}
@@ -410,18 +410,18 @@ export default function AiCopilot() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Message MaintAI Copilot... (e.g. m104, sp1 30d, blocked, +7d)"
-            className="w-full resize-none bg-transparent outline-none text-sm text-[#222321] placeholder:text-[#858a80] py-1 max-h-[150px] border-0"
+            className="w-full resize-none bg-transparent outline-none text-sm text-white placeholder:text-[#858a80] py-1 max-h-[150px] border-0"
           />
 
-          <div className="flex items-center justify-between pt-1.5 mt-1 border-t border-[#f0f1ec]">
+          <div className="flex items-center justify-between pt-2 mt-1.5 border-t border-white/10">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setShowSuggestions((v) => !v)}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border cursor-pointer transition-colors ${
                   showSuggestions
-                    ? 'bg-[#f0f6d2] border-[#c3d66b] text-[#4b610a]'
-                    : 'bg-[#f7f8f5] border-[#e6e8e1] text-[#555950] hover:text-[#222321]'
+                    ? 'bg-[#29351a] border-[#667d2a] text-[#d4f24b]'
+                    : 'bg-[#1b1e18] border-[#343730] text-[#b8bbb2] hover:border-[#667d2a] hover:text-white'
                 }`}
               >
                 <Sparkles className="w-3 h-3" />
@@ -436,9 +436,9 @@ export default function AiCopilot() {
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send message"
-              className="w-8 h-8 rounded-full bg-[#222321] hover:bg-[#343631] text-[#ffffff] grid place-items-center cursor-pointer disabled:opacity-35 transition-colors"
+              className="w-9 h-9 rounded-full bg-[#d4f24b] hover:bg-[#e1ff66] text-[#171915] grid place-items-center cursor-pointer disabled:bg-[#35382f] disabled:text-[#8d9087] disabled:opacity-100 transition-colors"
             >
-              <ArrowUp className="w-4 h-4 text-[#d4f24b]" />
+              <ArrowUp className="w-4 h-4" />
             </button>
           </div>
         </form>
@@ -448,9 +448,7 @@ export default function AiCopilot() {
             alt="MaintAI"
             className="h-4 w-[58px] object-contain"
           />
-          <span className="font-mono-tech font-semibold text-[#60770e]">
-            AI
-          </span>
+          
           <span>Live RandomForest, IsolationForest &amp; decision-engine reasoning</span>
         </div>
       </div>
