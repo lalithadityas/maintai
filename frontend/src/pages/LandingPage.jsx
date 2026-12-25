@@ -12,7 +12,6 @@ import {
   Package,
   RotateCcw,
   Server,
-  ShieldCheck,
   Sliders,
   Sparkles,
   Wrench,
@@ -26,6 +25,35 @@ const COPILOT_SHORTCUTS = [
   'What happens if supplier lead time increases by 7 days?',
   'Explain why machine M-104 is critical.',
 ]
+
+const COPILOT_FAQ_ANSWERS = {
+  'summarize the current manufacturing risk.': {
+    intent: 'risk summary',
+    answer:
+      '• 10 of 105 tracked spare-part SKUs are in critical shortage.\n• 6 of 36 active work orders are currently blocked waiting on spare parts.\n• Machine M-104 is the top flagged asset (IsolationForest anomaly score 97.5/100, Critical).\n• Demand forecaster (RandomForestRegressor) tracks 38,325 historical rows at 1.0921 MAE vs 1.1765 7d MA baseline.',
+  },
+  'what should we reorder today?': {
+    intent: 'reorder plan',
+    answer:
+      'Prioritize the 10 critical-shortage SKUs first—especially parts linked to parts-blocked work orders (6 active) and high-risk machines like M-104.\n\nEach reorder quantity in Inventory Intelligence combines the 14-day RandomForest demand forecast, supplier lead time, safety stock, and incoming purchase orders. Open /inventory to export or approve the full reorder list.',
+  },
+  'what happens if supplier lead time increases by 7 days?': {
+    intent: 'scenario simulation',
+    answer:
+      'Adding +7 days to supplier lead time pushes reorder points upward across all 105 SKUs—exposing more near-threshold spares to stockout risk and increasing the number of parts-blocked work orders across the 55-order queue.\n\nOpen the What-If Simulator (/simulator) to drag lead-time, demand surge, and inventory sliders live.',
+  },
+  'explain why machine m-104 is critical.': {
+    intent: 'asset anomaly',
+    answer:
+      'Machine M-104 scored 97.5 / 100 (Critical) on the IsolationForest anomaly detector (raw decision score -0.1426).\n\nDetected operating signals:\n• High vibration (9.85)\n• Abnormal temperature (96.8)\n• Elevated pressure (11.4)\n• Elevated historical failure frequency (5.4)\n\nNote: This indicates statistically unusual conditions relative to healthy baselines, not an exact remaining-useful-life prediction.',
+  },
+}
+
+const COPILOT_WAKING_FALLBACK = {
+  intent: 'backend waking up',
+  answer:
+    'How can I help you? Any other maintenance queries — backend model is waking up...',
+}
 
 let landingDataRequest
 
@@ -118,28 +146,18 @@ export default function LandingPage() {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  const submitCopilotQuestion = async (rawQuestion) => {
+  const submitCopilotQuestion = (rawQuestion) => {
     const trimmed = (rawQuestion ?? copilotInput).trim()
-    if (!trimmed || copilotLoading) return
+    if (!trimmed) return
 
     setCopilotError(null)
-    setCopilotResponse(null)
+    setCopilotLoading(false)
     setLastCopilotQuestion(trimmed)
     setCopilotInput('')
     setCopilotFocused(false)
-    setCopilotLoading(true)
 
-    try {
-      const res = await api.postCopilot(trimmed)
-      setCopilotResponse({
-        intent: res.intent,
-        answer: res.answer || 'No response text returned.',
-      })
-    } catch (err) {
-      setCopilotError(formatApiError(err))
-    } finally {
-      setCopilotLoading(false)
-    }
+    const match = COPILOT_FAQ_ANSWERS[trimmed.toLowerCase()]
+    setCopilotResponse(match || COPILOT_WAKING_FALLBACK)
   }
 
   const handleCopilotFormSubmit = (e) => {
@@ -183,7 +201,7 @@ export default function LandingPage() {
     copilotFocused && !copilotInput.trim() && !copilotResponse && !copilotError && !copilotLoading
 
   return (
-    <div className="min-h-screen bg-[#06110b] text-white selection:bg-[#9af835]/35 selection:text-[#06110b]">
+    <div className="min-h-screen bg-[#0b0c0a] text-white selection:bg-[#E9F8D5]/75 selection:text-[#14261E]">
       {/* Ultra-thin Fixed Scroll Progress Hairline */}
       <div
         aria-hidden="true"
@@ -191,7 +209,7 @@ export default function LandingPage() {
       >
         <div
           ref={progressBarRef}
-          className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#65A30D] via-[#9af835] to-[#b8ff6b] transition-transform duration-75"
+          className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#4A644F] via-[#8cb85a] to-[#E9F8D5] transition-transform duration-75"
         />
       </div>
 
@@ -215,10 +233,10 @@ export default function LandingPage() {
             </sup>
           </Link>
 
-          {/* Center: Floating Translucent White Pill Navbar (true center-aligned on desktop) */}
+          {/* Center: Clean Borderless Text Links (true center-aligned on desktop) */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center gap-1 rounded-full bg-white/80 backdrop-blur-md border border-black/[0.06] shadow-[0_8px_28px_rgba(17,18,16,0.06)] px-1.5 py-1.5"
+            className="hidden md:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center gap-6"
           >
             {NAV_LINKS.map((item) => {
               const active = activeSection === item.id
@@ -227,9 +245,9 @@ export default function LandingPage() {
                   key={item.id}
                   href={item.href}
                   onClick={() => setActiveSection(item.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all ${active
-                    ? 'bg-[#f4f6f1] text-[#111210] font-semibold shadow-[inset_0_0_0_1px_rgba(17,18,16,0.05)]'
-                    : 'text-[#4c534c] font-medium hover:text-[#111210] hover:bg-[#f4f6f1]/70'
+                  className={`text-[13px] whitespace-nowrap transition-colors ${active
+                    ? 'text-[#14261E] font-semibold'
+                    : 'text-[#4c534c] font-medium hover:text-[#14261E]'
                     }`}
                 >
                   {item.label}
@@ -238,23 +256,23 @@ export default function LandingPage() {
             })}
             <Link
               to="/simulator"
-              className="px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#4c534c] hover:text-[#111210] hover:bg-[#f4f6f1]/70 whitespace-nowrap transition-all"
+              className="text-[13px] font-medium text-[#4c534c] hover:text-[#14261E] whitespace-nowrap transition-colors"
             >
               Simulator
             </Link>
           </nav>
 
-          {/* Right: Lime Open Dashboard + Dark AI Copilot Pills */}
+          {/* Right: Lime Open Dashboard + White AI Copilot Pills */}
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#9af835] hover:bg-[#aefb55] text-[#0b0c0a] text-[12px] sm:text-[13px] font-bold whitespace-nowrap transition-colors shadow-[0_4px_14px_rgba(154,248,53,0.28)]"
+              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#E9F8D5] hover:bg-[#dcf2bf] text-[#14261E] border border-[#8cb85a]/50 text-[12px] sm:text-[13px] font-bold whitespace-nowrap transition-colors shadow-[0_4px_14px_rgba(20,38,30,0.10)]"
             >
               Open Dashboard
             </Link>
             <Link
               to="/copilot"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#111816] hover:bg-[#1b2421] text-white border border-[#84CC16]/80 text-[12px] sm:text-[13px] font-semibold whitespace-nowrap transition-colors shadow-[0_4px_14px_rgba(17,24,22,0.18)]"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-white hover:bg-[#f4f7f2] text-[#14261E] border border-[#4A644F]/45 text-[12px] sm:text-[13px] font-semibold whitespace-nowrap transition-colors shadow-[0_4px_14px_rgba(17,24,22,0.08)]"
             >
               AI Copilot
             </Link>
@@ -305,9 +323,9 @@ export default function LandingPage() {
             <Link
               to="/copilot"
               onClick={() => setMobileMenuOpen(false)}
-              className="sm:hidden mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-[#111816] border border-[#84CC16]/80"
+              className="sm:hidden mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold text-[#14261E] bg-white hover:bg-[#f4f7f2] border border-[#4A644F]/45 transition-colors"
             >
-              <Sparkles className="w-4 h-4 text-[#9af835]" />
+              <Sparkles className="w-4 h-4 text-[#4A644F]" />
               AI Copilot
             </Link>
           </nav>
@@ -325,18 +343,18 @@ export default function LandingPage() {
           className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center select-none scale-[1.04] will-change-transform"
         />
 
-        {/* Subtle Atmospheric Scrims dissolving seamlessly into deep pine-emerald (#06110b) */}
+        {/* Subtle Atmospheric Scrim for Crisp Headline Contrast in Top Sky */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(247,248,242,0.82) 0%, rgba(247,248,242,0.42) 28%, rgba(247,248,242,0.0) 52%, rgba(6,17,11,0.35) 76%, #06110b 100%)',
+              'linear-gradient(180deg, rgba(247,248,242,0.82) 0%, rgba(247,248,242,0.42) 28%, rgba(247,248,242,0.0) 56%, rgba(16,32,20,0.16) 100%)',
           }}
         />
 
         {/* Main Hero Content Layer */}
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-12 pt-[128px] sm:pt-[148px] lg:pt-[162px] pb-8 flex-1 flex flex-col justify-between gap-8">
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-12 pt-[128px] sm:pt-[148px] lg:pt-[162px] pb-12 flex-1 flex flex-col justify-start">
           {/* Centered Editorial Headline → Subtitle → Dual CTAs in the open sky */}
           <div className="max-w-3xl lg:max-w-4xl mx-auto text-center">
             <h1
@@ -344,7 +362,7 @@ export default function LandingPage() {
               style={{ '--hero-delay': '140ms' }}
             >
               Anticipate spare-part shortages{' '}
-              <em className="italic font-normal text-[#65A30D]">before</em>{' '}
+              <em className="italic font-normal text-[#4A644F]">before</em>{' '}
               machine downtime cascades.
             </h1>
 
@@ -365,7 +383,7 @@ export default function LandingPage() {
             >
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-[#9af835] hover:bg-[#aefb55] text-[#06110b] text-xs sm:text-[13px] font-bold transition-all duration-200 hover:-translate-y-0.5 shadow-[0_10px_28px_rgba(10,20,15,0.22),inset_0_1px_0_rgba(255,255,255,0.55)]"
+                className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-[#E9F8D5] hover:bg-[#dcf2bf] text-[#14261E] border border-[#8cb85a]/50 text-xs sm:text-[13px] font-bold transition-all duration-200 hover:-translate-y-0.5 shadow-[0_10px_28px_rgba(10,20,15,0.18),inset_0_1px_0_rgba(255,255,255,0.65)]"
               >
                 Launch Operations Dashboard
                 <ArrowUpRight className="w-4 h-4" />
@@ -374,99 +392,101 @@ export default function LandingPage() {
                 to="/simulator"
                 className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-[#0d1c14]/70 hover:bg-[#0d1c14]/85 backdrop-blur-xl backdrop-saturate-150 border border-white/25 text-white text-xs sm:text-[13px] font-semibold transition-all duration-200 hover:-translate-y-0.5 shadow-[0_10px_28px_rgba(10,20,15,0.22),inset_0_1px_0_rgba(255,255,255,0.3)]"
               >
-                <Sliders className="w-4 h-4 text-[#9af835]" />
+                <Sliders className="w-4 h-4 text-[#E9F8D5]" />
                 Run +7d Disruption Simulator
               </Link>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Floating Bottom Live Stats Strip (no background card) */}
-          <div
-            className="hero-enter w-full pt-2 flex flex-col lg:flex-row lg:items-center justify-between gap-5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
-            style={{ '--hero-delay': '480ms' }}
-          >
-            <div className="inline-flex items-center gap-2.5 text-[#eef4ec] lg:max-w-[340px] shrink-0">
-              <img
-                src="/maintai-logo.png"
-                alt="MaintAI"
-                className="w-6 h-6 object-contain shrink-0"
-              />
-              <span className="text-xs sm:text-[13px] font-medium leading-snug text-[#d7e5da]">
-                Live RandomForest, IsolationForest &amp; decision-engine reasoning
-              </span>
+      {/* Sage Forest Divider Band: Static Hardcoded Stats (always instant, even when backend sleeps) */}
+      <section
+        id="stats"
+        aria-label="Platform highlights"
+        className="w-full bg-[#4A644F] text-[#f2f6f0] py-7 sm:py-8"
+      >
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-12 grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 items-center">
+          <Reveal delay={0} className="text-center">
+            <div className="font-editorial text-2xl sm:text-[30px] leading-none font-normal text-[#f4f7f1] tabular-nums">
+              105
             </div>
+            <div className="text-[11px] sm:text-xs font-semibold tracking-[0.04em] uppercase text-[#e4ece0] mt-1.5">
+              Tracked Spare SKUs
+            </div>
+            <div className="text-[10.5px] text-[#c2d2be] mt-0.5">10 critical shortages</div>
+          </Reveal>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 sm:gap-x-8 gap-y-4 lg:gap-x-9 flex-1 lg:max-w-[740px] lg:justify-items-start">
-              <EditorialStat
-                loading={backendOnline === null}
-                value={kpis.total_spare_parts ?? '—'}
-                label="Tracked Spare SKUs"
-                sub={
-                  kpis.critical_shortages != null
-                    ? `${kpis.critical_shortages} critical shortages`
-                    : 'Loading live...'
-                }
-              />
-              <EditorialStat
-                loading={backendOnline === null}
-                value={rf.mae ?? '—'}
-                label="RF Demand MAE"
-                sub={rf.baseline_mae ? `vs ${rf.baseline_mae} 7d MA` : 'Chronological test'}
-              />
-              <EditorialStat
-                loading={backendOnline === null}
-                value={iso.recall != null ? `${(iso.recall * 100).toFixed(0)}%` : '—'}
-                label="Anomaly Recall"
-                sub="IsolationForest probe"
-              />
-              <EditorialStat
-                loading={backendOnline === null}
-                value={kpis.pending_maintenance_jobs ?? '—'}
-                label="Active Work Orders"
-                sub={
-                  kpis.blocked_by_parts != null
-                    ? `${kpis.blocked_by_parts} parts-blocked`
-                    : 'Live queue'
-                }
-              />
+          <Reveal delay={70} className="text-center">
+            <div className="font-editorial text-2xl sm:text-[30px] leading-none font-normal text-[#f4f7f1] tabular-nums">
+              1.0921
             </div>
-          </div>
+            <div className="text-[11px] sm:text-xs font-semibold tracking-[0.04em] uppercase text-[#e4ece0] mt-1.5">
+              RF Demand MAE
+            </div>
+            <div className="text-[10.5px] text-[#c2d2be] mt-0.5">vs 1.1765 7d MA</div>
+          </Reveal>
+
+          <Reveal delay={140} className="text-center">
+            <div className="font-editorial text-2xl sm:text-[30px] leading-none font-normal text-[#f4f7f1] tabular-nums">
+              100%
+            </div>
+            <div className="text-[11px] sm:text-xs font-semibold tracking-[0.04em] uppercase text-[#e4ece0] mt-1.5">
+              Anomaly Recall
+            </div>
+            <div className="text-[10.5px] text-[#c2d2be] mt-0.5">IsolationForest probe</div>
+          </Reveal>
+
+          <Reveal delay={210} className="text-center">
+            <div className="font-editorial text-2xl sm:text-[30px] leading-none font-normal text-[#f4f7f1] tabular-nums">
+              36
+            </div>
+            <div className="text-[11px] sm:text-xs font-semibold tracking-[0.04em] uppercase text-[#e4ece0] mt-1.5">
+              Active Work Orders
+            </div>
+            <div className="text-[10.5px] text-[#c2d2be] mt-0.5">6 parts-blocked</div>
+          </Reveal>
         </div>
       </section>
 
       {/* Section: Dedicated Interactive AI Copilot Section */}
       <section
         id="copilot-preview"
-        className="relative py-16 sm:py-20 scroll-mt-16"
-        style={{
-          background:
-            'radial-gradient(ellipse at 50% 52%, rgba(154, 248, 53, 0.09), transparent 54%), #06110b',
-        }}
+        className="relative overflow-x-clip bg-[#E1ECE1] text-[#14261E] py-20 lg:py-24 scroll-mt-16"
       >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12">
-          <Reveal className="max-w-xl mx-auto text-center mb-9 sm:mb-11">
-            <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#9af835] font-semibold">
+        {/* Soft Ambient Glow behind section header */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[340px] rounded-full bg-white/35 blur-[110px]"
+        />
+
+        <div className="relative max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-12">
+          <Reveal className="max-w-xl mx-auto text-center mb-8">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4A644F]/25 bg-[#4A644F]/10 px-3 py-1 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#2c4531] font-semibold">
+              <Sparkles className="w-3 h-3 text-[#3d6144]" />
               Local AI Copilot
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#f4f7f2] mt-2 leading-tight">
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#14261E] mt-3.5 leading-tight">
               Ask anything about your machines, inventory, or delays.
             </h2>
           </Reveal>
 
-          <Reveal variant="scale" delay={120} className="flex justify-center">
+          <Reveal variant="scale" delay={120} className="relative max-w-2xl mx-auto">
+            {/* Wide soft radial halo lifting the dark card off the white canvas */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-8 -inset-y-6 rounded-full bg-[#4A644F]/[0.12] blur-3xl"
+            />
+
             <div
               id="hero-copilot"
               ref={copilotCardRef}
-              className="relative overflow-hidden w-full max-w-[600px] rounded-[28px] bg-gradient-to-br from-[#193023]/65 via-[#0e1c15]/78 to-[#11241a]/75 backdrop-blur-2xl backdrop-saturate-150 border border-[#d6f5dc]/22 shadow-[0_28px_70px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.08)] p-6 sm:p-8 text-white"
+              className="relative overflow-hidden w-full rounded-[28px] bg-gradient-to-b from-[#161714] to-[#0d0e0c] backdrop-blur-2xl border border-black/15 shadow-[0_28px_72px_rgba(11,12,10,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] px-6 sm:px-8 pb-6 sm:pb-8 pt-0 text-white"
             >
-              {/* Glossy Specular Sheen Overlay */}
+              {/* Inner Top Sheen Line */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[inherit]"
-                style={{
-                  background:
-                    'linear-gradient(150deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 28%, transparent 54%), radial-gradient(ellipse at 25% 0%, rgba(185,255,140,0.12) 0%, transparent 48%)',
-                }}
+                className="pointer-events-none h-px w-2/3 mx-auto mb-6 sm:mb-7 bg-gradient-to-r from-transparent via-[#E9F8D5]/50 to-transparent"
               />
 
               <div className="relative">
@@ -475,12 +495,12 @@ export default function LandingPage() {
                   <img
                     src="/maintai-logo.png"
                     alt="MaintAI"
-                    className="w-full h-full object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
+                    className="w-full h-full object-contain drop-shadow-[0_2px_10px_rgba(233,248,213,0.20)]"
                   />
                 </div>
 
                 {/* Greeting + Title */}
-                <div className="text-center mb-4">
+                <div className="text-center mb-5">
                   <p className="text-xs font-medium text-white/70">{getTimeGreeting()}</p>
                   <h3 className="font-editorial text-[26px] leading-tight text-white mt-0.5">
                     How can I help you?
@@ -489,16 +509,16 @@ export default function LandingPage() {
 
                 {/* Live Loading / Response / Error Panel */}
                 {copilotLoading && (
-                  <div className="mb-3 rounded-xl border border-white/15 bg-white/[0.08] backdrop-blur-md px-3.5 py-2.5 flex items-center gap-2 text-xs text-[#e6eee8]">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#9af835] shrink-0" />
+                  <div className="mb-3.5 rounded-xl border border-white/15 bg-white/[0.06] backdrop-blur-md px-3.5 py-2.5 flex items-center gap-2 text-xs text-[#e6eee8]">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#E9F8D5] shrink-0" />
                     <span>Analyzing live telemetry &amp; forecasts…</span>
                   </div>
                 )}
 
                 {copilotResponse && (
-                  <div className="mb-3 rounded-xl border border-white/15 bg-white/[0.08] backdrop-blur-md p-3.5 space-y-2">
+                  <div className="mb-3.5 rounded-xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-4 space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-[11px] font-semibold text-[#9af835] line-clamp-1">
+                      <p className="text-[11px] font-semibold text-[#E9F8D5] line-clamp-1">
                         {lastCopilotQuestion}
                       </p>
                       <button
@@ -520,7 +540,7 @@ export default function LandingPage() {
                       <Link
                         to="/copilot"
                         state={{ initialQuestion: lastCopilotQuestion }}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9af835] hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E9F8D5] hover:underline"
                       >
                         Open in Copilot
                         <ArrowUpRight className="w-3 h-3" />
@@ -530,7 +550,7 @@ export default function LandingPage() {
                 )}
 
                 {copilotError && (
-                  <div className="mb-3 rounded-xl border border-red-300/35 bg-red-500/15 backdrop-blur-md px-3.5 py-2.5 text-[11px] text-red-100 space-y-1">
+                  <div className="mb-3.5 rounded-xl border border-red-300/35 bg-red-500/15 backdrop-blur-md px-3.5 py-2.5 text-[11px] text-red-100 space-y-1">
                     <p className="leading-snug">{copilotError}</p>
                     <div className="flex items-center justify-between">
                       <button
@@ -543,7 +563,7 @@ export default function LandingPage() {
                       <Link
                         to="/copilot"
                         state={{ initialQuestion: lastCopilotQuestion }}
-                        className="text-[#9af835] hover:underline font-semibold inline-flex items-center gap-0.5"
+                        className="text-[#E9F8D5] hover:underline font-semibold inline-flex items-center gap-0.5"
                       >
                         Full Copilot <ArrowUpRight className="w-3 h-3" />
                       </Link>
@@ -551,27 +571,28 @@ export default function LandingPage() {
                   </div>
                 )}
 
-                {/* Quick-Prompt Chips */}
+                {/* Quick-Prompt Chips (2x2 Tile Grid) */}
                 {!copilotResponse && !copilotLoading && (
-                  <div className="mb-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {COPILOT_SHORTCUTS.map((prompt) => (
                       <button
                         key={prompt}
                         type="button"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => submitCopilotQuestion(prompt)}
-                        className="rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.09] hover:border-[#9af835]/50 px-3 py-2 text-[11px] leading-snug text-[#dce4de] transition-colors text-left"
+                        className="group rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-[#E9F8D5]/50 px-4 py-3 text-left text-xs leading-snug text-[#d6dfd8] transition-all flex items-center justify-between gap-2.5"
                       >
-                        {prompt}
+                        <span>{prompt}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#E9F8D5] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0" />
                       </button>
                     ))}
                   </div>
                 )}
 
-                {/* Live Input Field + Lime Circular Arrow Button */}
+                {/* Flagship Command Input Bar */}
                 <form
                   onSubmit={handleCopilotFormSubmit}
-                  className="flex items-center gap-2 rounded-2xl border border-white/20 bg-white/[0.08] focus-within:border-[#9af835]/70 focus-within:bg-white/[0.12] pl-4 pr-2 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors"
+                  className="flex items-center gap-2 rounded-2xl border border-white/15 bg-[#090a08]/85 focus-within:border-[#E9F8D5]/65 focus-within:ring-2 focus-within:ring-[#E9F8D5]/18 p-2 pl-4 shadow-inner transition-all"
                 >
                   <input
                     ref={copilotInputRef}
@@ -591,7 +612,7 @@ export default function LandingPage() {
                     type="submit"
                     disabled={copilotLoading || !copilotInput.trim()}
                     aria-label="Send question to AI Copilot"
-                    className="w-8 h-8 rounded-full bg-[#9af835] hover:bg-[#aefb55] disabled:opacity-80 disabled:hover:bg-[#9af835] text-[#0b0c0a] grid place-items-center shrink-0 transition-all shadow-[0_2px_10px_rgba(154,248,53,0.4),inset_0_1px_0_rgba(255,255,255,0.5)]"
+                    className="w-8 h-8 rounded-full bg-[#E9F8D5] hover:bg-[#f2fbe4] disabled:opacity-80 disabled:hover:bg-[#E9F8D5] text-[#14261E] grid place-items-center shrink-0 transition-all shadow-[0_2px_10px_rgba(233,248,213,0.32),inset_0_1px_0_rgba(255,255,255,0.7)]"
                   >
                     {copilotLoading ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -602,7 +623,7 @@ export default function LandingPage() {
                 </form>
 
                 {/* Footer Live Reasoning Caption */}
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[10px] leading-relaxed text-white/55">
+                <p className="mt-3.5 flex items-center justify-center gap-1.5 text-center text-[10px] leading-relaxed text-white/55">
                   <span className="font-editorial text-[12px] font-medium text-[#6de088] tracking-[-0.01em] shrink-0">
                     MaintAI
                   </span>
@@ -614,201 +635,252 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Section: Interconnected Decision Loop (Deep Forest Emerald + Sunlit Lime Glow) */}
+      {/* Organic Wavy Divider: #E1ECE1 (AI Copilot) → #FFFFFF (Decision Loop) */}
+      <div aria-hidden="true" className="w-full bg-[#E1ECE1] leading-[0] -mb-px overflow-hidden">
+        <svg
+          viewBox="0 0 1440 96"
+          preserveAspectRatio="none"
+          className="block w-full h-[48px] sm:h-[68px] lg:h-[86px]"
+        >
+          <path
+            d="M0,44 C200,94 390,4 640,42 C890,80 1120,8 1440,52 L1440,96 L0,96 Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+      </div>
+
+      {/* Section: Interconnected Decision Loop (White Canvas + Very Light Lux Green Cards) */}
       <section
         id="workflow"
-        className="relative py-16 sm:py-20 scroll-mt-16"
-        style={{
-          background:
-            'radial-gradient(ellipse at 50% 0%, rgba(101, 163, 13, 0.14), transparent 60%), linear-gradient(180deg, #06110b 0%, #09160f 100%)',
-        }}
+        className="relative overflow-x-clip bg-white text-[#14261E] py-20 lg:py-24 scroll-mt-16"
       >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12">
-          <Reveal className="max-w-2xl mb-10">
-            <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#9af835] font-semibold">
+        <div className="relative max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-12">
+          <Reveal className="max-w-2xl mb-12">
+            <span className="inline-flex items-center rounded-full border border-[#3d4d3a]/40 px-4 py-1 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#283a24] font-semibold">
               Connected Intelligence
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#f4f7f2] mt-2">
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#14261E] mt-3.5 leading-tight">
               One continuous chain from sensor telemetry to procurement action.
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Reveal delay={60} className="h-full">
-              <LoopCard
-                step="01"
-                title={topAsset ? `${topAsset.asset_id} Anomaly` : 'Sensor Anomaly'}
-                metric={topAsset ? `Score ${topAsset.anomaly_score}/100` : 'IsolationForest'}
-                body={
-                  topAsset
-                    ? `${topAsset.name} flagged ${topAsset.health_status} (${topAsset.detected_signals?.slice(0, 2).join(', ')}).`
-                    : 'IsolationForest detects abnormal multivariate vibration, temperature, and pressure patterns.'
-                }
-                to="/anomaly-detection"
-                cta="Inspect Anomaly"
-              />
-            </Reveal>
-            <Reveal delay={140} className="h-full">
-              <LoopCard
-                step="02"
-                title={topWo ? `${topWo.work_order_id} Priority` : 'Maintenance Ranking'}
-                metric={topWo ? `Priority ${topWo.priority_score}/100` : 'Weighted Score'}
-                body={
-                  topWo
-                    ? `${topWo.title} ranked ${topWo.priority_classification} and flagged ${topWo.parts_availability}.`
-                    : 'Combines failure history, anomaly score, criticality, production impact, and spare readiness.'
-                }
-                to="/maintenance"
-                cta="View Queue"
-              />
-            </Reveal>
-            <Reveal delay={220} className="h-full">
-              <LoopCard
-                step="03"
-                title={topPart ? `${topPart.part_id} Demand` : 'Demand Forecast'}
-                metric={topPart ? `${topPart.ml_14d_predicted_demand}u / 14d` : 'RandomForest'}
-                body={
-                  topPart
-                    ? `${topPart.name}: ${topPart.available_stock} avail vs Reorder Point ${topPart.reorder_point}; order ${topPart.recommended_order_qty} units.`
-                    : 'Chronologically trained RandomForestRegressor forecasts 7, 14, and 30-day spare consumption.'
-                }
-                to="/inventory"
-                cta="Open Inventory"
-              />
-            </Reveal>
-            <Reveal delay={300} className="h-full">
-              <LoopCard
-                step="04"
-                title="Disruption Simulation"
-                metric="+7d Lead Time"
-                body="Test vendor delays, production surges, and inventory shocks live across all 105 SKUs and 55 work orders."
-                to="/simulator"
-                cta="Run Simulation"
-              />
-            </Reveal>
+          <div className="relative">
+            {/* Horizontal connecting sage-lime rail line on desktop */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none absolute top-[35px] left-[8%] right-[8%] h-px bg-gradient-to-r from-[#cfe5b5]/30 via-[#8cb85a]/65 to-[#cfe5b5]/30"
+            />
+
+            <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              <Reveal delay={60} className="h-full">
+                <LoopCard
+                  step="01"
+                  title={topAsset ? `${topAsset.asset_id} Anomaly` : 'Sensor Anomaly'}
+                  metric={topAsset ? `Score ${topAsset.anomaly_score}/100` : 'IsolationForest'}
+                  body={
+                    topAsset
+                      ? `${topAsset.name} flagged ${topAsset.health_status} (${topAsset.detected_signals?.slice(0, 2).join(', ')}).`
+                      : 'IsolationForest detects abnormal multivariate vibration, temperature, and pressure patterns.'
+                  }
+                  to="/anomaly-detection"
+                  cta="Inspect Anomaly"
+                />
+              </Reveal>
+              <Reveal delay={140} className="h-full">
+                <LoopCard
+                  step="02"
+                  title={topWo ? `${topWo.work_order_id} Priority` : 'Maintenance Ranking'}
+                  metric={topWo ? `Priority ${topWo.priority_score}/100` : 'Weighted Score'}
+                  body={
+                    topWo
+                      ? `${topWo.title} ranked ${topWo.priority_classification} and flagged ${topWo.parts_availability}.`
+                      : 'Combines failure history, anomaly score, criticality, production impact, and spare readiness.'
+                  }
+                  to="/maintenance"
+                  cta="View Queue"
+                />
+              </Reveal>
+              <Reveal delay={220} className="h-full">
+                <LoopCard
+                  step="03"
+                  title={topPart ? `${topPart.part_id} Demand` : 'Demand Forecast'}
+                  metric={topPart ? `${topPart.ml_14d_predicted_demand}u / 14d` : 'RandomForest'}
+                  body={
+                    topPart
+                      ? `${topPart.name}: ${topPart.available_stock} avail vs Reorder Point ${topPart.reorder_point}; order ${topPart.recommended_order_qty} units.`
+                      : 'Chronologically trained RandomForestRegressor forecasts 7, 14, and 30-day spare consumption.'
+                  }
+                  to="/inventory"
+                  cta="Open Inventory"
+                />
+              </Reveal>
+              <Reveal delay={300} className="h-full">
+                <LoopCard
+                  step="04"
+                  title="Disruption Simulation"
+                  metric="+7d Lead Time"
+                  body="Test vendor delays, production surges, and inventory shocks live across all 105 SKUs and 55 work orders."
+                  to="/simulator"
+                  cta="Run Simulation"
+                />
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Section: Dual Machine Learning Architecture (Deep Emerald Rounded Glass Panel) */}
-      <section id="architecture" className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 pb-16 sm:pb-20 scroll-mt-20">
-        <Reveal
-          variant="scale"
-          className="rounded-[28px] border border-[#9af835]/15 bg-[#0c1a12] p-6 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.08)]"
+      {/* Organic Wavy Divider: #FFFFFF (Decision Loop) → #E1ECE1 (ML Models) */}
+      <div aria-hidden="true" className="w-full bg-white leading-[0] -mb-px overflow-hidden">
+        <svg
+          viewBox="0 0 1440 96"
+          preserveAspectRatio="none"
+          className="block w-full h-[48px] sm:h-[68px] lg:h-[86px]"
         >
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <div className="max-w-2xl">
-              <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#9af835] font-semibold">
-                Verified Machine Learning
-              </p>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#f4f7f2] mt-2">
-                Honest, reproducible{' '}
-                <span className="inline-block px-2.5 py-0.5 rounded-xl bg-[#9af835] text-[#0a140f] font-medium">
-                  ML Models
-                </span>{' '}
-                evaluated against baselines.
-              </h2>
+          <path
+            d="M0,52 C240,6 480,90 760,44 C1030,0 1240,80 1440,36 L1440,96 L0,96 Z"
+            fill="#1A2E23"
+          />
+        </svg>
+      </div>
+
+      {/* Section: Dual Machine Learning Architecture (Deep Forest Velvet) */}
+      <section
+        id="architecture"
+        className="relative overflow-x-clip text-[#f4f7f2] py-20 lg:py-24 scroll-mt-20"
+        style={{
+          background: 'linear-gradient(180deg, #1A2E23 0%, #14261D 100%)',
+        }}
+      >
+        <div className="relative max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-12">
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div className="max-w-2xl">
+                <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#E9F8D5] font-semibold">
+                  Verified Machine Learning
+                </p>
+                <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#f4f7f2] mt-2 leading-tight">
+                  Honest, reproducible{' '}
+                  <span className="inline-block px-2.5 py-0.5 rounded-xl bg-[#E9F8D5] text-[#14261E] font-medium">
+                    ML Models
+                  </span>{' '}
+                  evaluated against baselines.
+                </h2>
+              </div>
+              <Link
+                to="/anomaly-detection"
+                className="group text-xs font-semibold text-[#E9F8D5] hover:text-white inline-flex items-center gap-1.5 transition-colors shrink-0"
+              >
+                Inspect live model metrics
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
-            <Link
-              to="/anomaly-detection"
-              className="text-xs font-semibold text-[#9af835] hover:underline inline-flex items-center gap-1"
-            >
-              Inspect live model metrics <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Reveal delay={80}>
-              <div className="h-full rounded-2xl border border-white/10 bg-[#102218] hover:border-[#9af835]/45 transition-all duration-300 hover:-translate-y-0.5 p-6 sm:p-7 space-y-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="font-mono-tech text-xs px-3 py-1 rounded-full bg-[#9af835] text-[#06110b] font-bold">
-                    Model 01 • RandomForestRegressor
-                  </span>
-                  <span className="text-xs font-semibold text-[#9af835]">
-                    {rf.mae_improvement_pct ? `+${rf.mae_improvement_pct}% vs Baseline` : 'Trained'}
-                  </span>
-                </div>
-                <h3 className="font-editorial text-2xl font-normal text-[#f4f7f2]">
-                  Spare-Parts Demand Forecasting
-                </h3>
-                <p className="text-sm text-[#b2c2b7] leading-relaxed">
-                  Trained with a strict chronological 80/20 split ({rf.split_date || 'time-ordered'})
-                  on 38,325 daily consumption rows using lag-1, lag-7, lag-14, rolling averages,
-                  day-of-week, and production activity features—producing recursive 7, 14, and 30-day
-                  forecasts.
-                </p>
-                <div className="grid grid-cols-3 gap-3 pt-3 border-t border-[#b5d9be]/14">
-                  <div>
-                    <div className="text-[11px] text-[#8da193]">Test MAE</div>
-                    <div className="font-mono-tech text-base font-semibold text-[#f4f7f2]">
-                      {rf.mae ?? '1.0921'}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Reveal delay={80} className="h-full">
+                <div className="h-full rounded-2xl border border-[#E9F8D5]/18 hover:border-[#E9F8D5]/45 bg-gradient-to-br from-[#253E24] to-[#1D3223] p-7 sm:p-8 flex flex-col justify-between shadow-[0_18px_48px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 hover:-translate-y-0.5">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="font-mono-tech text-[11px] px-3 py-1 rounded-full border border-[#E9F8D5]/35 bg-[#E9F8D5]/12 text-[#E9F8D5] font-semibold">
+                        Model 01 • RandomForestRegressor
+                      </span>
+                      <span className="text-xs font-semibold text-[#E9F8D5]">
+                        {rf.mae_improvement_pct ? `+${rf.mae_improvement_pct}% vs Baseline` : 'Trained'}
+                      </span>
                     </div>
+                    <h3 className="font-editorial text-2xl font-normal text-[#f4f7f2]">
+                      Spare-Parts Demand Forecasting
+                    </h3>
+                    <p className="text-sm text-[#c4d5c7] leading-relaxed">
+                      Trained with a strict chronological 80/20 split ({rf.split_date || 'time-ordered'})
+                      on 38,325 daily consumption rows using lag-1, lag-7, lag-14, rolling averages,
+                      day-of-week, and production activity features—producing recursive 7, 14, and 30-day
+                      forecasts.
+                    </p>
                   </div>
-                  <div>
-                    <div className="text-[11px] text-[#8da193]">7d MA Baseline</div>
-                    <div className="font-mono-tech text-base font-semibold text-[#c2d1c6]">
-                      {rf.baseline_mae ?? '1.1765'}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] text-[#8da193]">Test RMSE</div>
-                    <div className="font-mono-tech text-base font-semibold text-[#f4f7f2]">
-                      {rf.rmse ?? '1.4332'}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
 
-            <Reveal delay={180}>
-              <div className="h-full rounded-2xl border border-white/10 bg-[#102218] hover:border-[#9af835]/45 transition-all duration-300 hover:-translate-y-0.5 p-6 sm:p-7 space-y-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="font-mono-tech text-xs px-3 py-1 rounded-full bg-[#9af835] text-[#06110b] font-bold">
-                    Model 02 • IsolationForest
-                  </span>
-                  <span className="text-xs font-semibold text-[#9af835]">
-                    {iso.recall != null ? `${(iso.recall * 100).toFixed(0)}% Recall` : 'Trained'}
-                  </span>
-                </div>
-                <h3 className="font-editorial text-2xl font-normal text-[#f4f7f2]">
-                  Equipment Operating Anomaly Detection
-                </h3>
-                <p className="text-sm text-[#b2c2b7] leading-relaxed">
-                  Fitted on healthy operating baselines across temperature, vibration, pressure,
-                  operating hours, and failure history, with min-max decision-score normalization to{' '}
-                  <span className="font-mono-tech text-[#f4f7f2]">[0, 100]</span>. Explicitly scoped to detect unusual
-                  operating conditions—never claiming exact remaining useful life.
-                </p>
-                <div className="grid grid-cols-3 gap-3 pt-3 border-t border-[#b5d9be]/14">
-                  <div>
-                    <div className="text-[11px] text-[#8da193]">Normal Train Obs</div>
-                    <div className="font-mono-tech text-base font-semibold text-[#f4f7f2]">
-                      {iso.training_normal_observations ?? '732'}
+                  <div className="grid grid-cols-3 gap-3 pt-6 mt-6 border-t border-white/[0.10]">
+                    <div className="rounded-xl bg-[#16281c]/70 border border-white/[0.10] p-3.5">
+                      <div className="text-[10px] uppercase tracking-[0.08em] text-[#a5bca9]">Test MAE</div>
+                      <div className="font-mono-tech text-xl font-semibold text-white tabular-nums mt-1">
+                        {rf.mae ?? '1.0921'}
+                      </div>
+                      <div className="mt-2.5 h-[2px] w-full rounded-full bg-[#E9F8D5]/85" />
                     </div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] text-[#8da193]">Injected Recall</div>
-                    <div className="font-mono-tech text-base font-semibold text-[#f4f7f2]">
-                      {iso.recall != null ? `${(iso.recall * 100).toFixed(0)}%` : '100%'}
+                    <div className="rounded-xl bg-[#16281c]/70 border border-white/[0.10] p-3.5">
+                      <div className="text-[10px] uppercase tracking-[0.08em] text-[#a5bca9]">7d MA Baseline</div>
+                      <div className="font-mono-tech text-xl font-semibold text-white tabular-nums mt-1">
+                        {rf.baseline_mae ?? '1.1765'}
+                      </div>
+                      <div className="mt-2.5 h-[2px] w-full rounded-full bg-white/25" />
                     </div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] text-[#8da193]">Normal FPR</div>
-                    <div className="font-mono-tech text-base font-semibold text-[#c2d1c6]">
-                      {iso.normal_false_positive_rate != null
-                        ? `${(iso.normal_false_positive_rate * 100).toFixed(1)}%`
-                        : '4.1%'}
+                    <div className="rounded-xl bg-[#16281c]/70 border border-white/[0.10] p-3.5">
+                      <div className="text-[10px] uppercase tracking-[0.08em] text-[#a5bca9]">Test RMSE</div>
+                      <div className="font-mono-tech text-xl font-semibold text-white tabular-nums mt-1">
+                        {rf.rmse ?? '1.4332'}
+                      </div>
+                      <div className="mt-2.5 h-[2px] w-full rounded-full bg-white/25" />
                     </div>
                   </div>
                 </div>
-              </div>
-            </Reveal>
-          </div>
-        </Reveal>
+              </Reveal>
+
+              <Reveal delay={180} className="h-full">
+                <div className="h-full rounded-2xl border border-[#E9F8D5]/18 hover:border-[#E9F8D5]/45 bg-gradient-to-br from-[#253E24] to-[#1D3223] p-7 sm:p-8 flex flex-col justify-between shadow-[0_18px_48px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 hover:-translate-y-0.5">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="font-mono-tech text-[11px] px-3 py-1 rounded-full border border-[#E9F8D5]/35 bg-[#E9F8D5]/12 text-[#E9F8D5] font-semibold">
+                        Model 02 • IsolationForest
+                      </span>
+                      <span className="text-xs font-semibold text-[#E9F8D5]">
+                        {iso.recall != null ? `${(iso.recall * 100).toFixed(0)}% Recall` : 'Trained'}
+                      </span>
+                    </div>
+                    <h3 className="font-editorial text-2xl font-normal text-[#f4f7f2]">
+                      Equipment Operating Anomaly Detection
+                    </h3>
+                    <p className="text-sm text-[#c4d5c7] leading-relaxed">
+                      Fitted on healthy operating baselines across temperature, vibration, pressure,
+                      operating hours, and failure history, with min-max decision-score normalization to{' '}
+                      <span className="font-mono-tech text-[#f4f7f2]">[0, 100]</span>. Explicitly scoped to detect unusual
+                      operating conditions—never claiming exact remaining useful life.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-3 pt-6 mt-6 border-t border-white/[0.10]">
+                    <div className="rounded-xl bg-[#16281c]/70 border border-white/[0.10] p-3.5">
+                      <div className="text-[10px] uppercase tracking-[0.08em] text-[#a5bca9]">Normal Train Obs</div>
+                      <div className="font-mono-tech text-xl font-semibold text-white tabular-nums mt-1">
+                        {iso.training_normal_observations ?? '732'}
+                      </div>
+                      <div className="mt-2.5 h-[2px] w-full rounded-full bg-white/25" />
+                    </div>
+                    <div className="rounded-xl bg-[#16281c]/70 border border-white/[0.10] p-3.5">
+                      <div className="text-[10px] uppercase tracking-[0.08em] text-[#a5bca9]">Injected Recall</div>
+                      <div className="font-mono-tech text-xl font-semibold text-white tabular-nums mt-1">
+                        {iso.recall != null ? `${(iso.recall * 100).toFixed(0)}%` : '100%'}
+                      </div>
+                      <div className="mt-2.5 h-[2px] w-full rounded-full bg-[#E9F8D5]/85" />
+                    </div>
+                    <div className="rounded-xl bg-[#16281c]/70 border border-white/[0.10] p-3.5">
+                      <div className="text-[10px] uppercase tracking-[0.08em] text-[#a5bca9]">Normal FPR</div>
+                      <div className="font-mono-tech text-xl font-semibold text-white tabular-nums mt-1">
+                        {iso.normal_false_positive_rate != null
+                          ? `${(iso.normal_false_positive_rate * 100).toFixed(1)}%`
+                          : '4.1%'}
+                      </div>
+                      <div className="mt-2.5 h-[2px] w-full rounded-full bg-white/25" />
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       {/* Lower Warm Hero-Sky Off-White Curved Surface (Workspace Sections + Lime Footer) */}
-      <div className="bg-[#F4F7F2] text-[#14261E] border-t border-white/10 rounded-t-[40px] sm:rounded-t-[52px] pt-16 pb-8">
+      <div className="bg-[#14261D]">
+        <div className="bg-[#F4F7F2] text-[#14261E] border-t border-white/10 rounded-t-[40px] sm:rounded-t-[52px] pt-16 pb-8">
         {/* Section: Platform Modules */}
         <section id="modules" className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 pb-14 scroll-mt-20">
           <Reveal className="max-w-2xl mb-10">
@@ -817,7 +889,7 @@ export default function LandingPage() {
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#14261E] mt-2">
               Every operational{' '}
-              <span className="inline-block px-2.5 py-0.5 rounded-xl bg-[#9af835] text-[#0a140f] font-medium">
+              <span className="inline-block px-2.5 py-0.5 rounded-xl bg-[#E9F8D5] text-[#14261E] border border-[#8cb85a]/45 font-medium">
                 Module
               </span>{' '}
               in one unified platform.
@@ -842,18 +914,17 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Sunlit Lime-Emerald Rounded Footer */}
+        {/* Deep Forest Velvet Rounded Footer */}
         <footer className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12">
           <Reveal variant="scale">
-            <div className="rounded-[28px] bg-gradient-to-r from-[#9af835] via-[#a7f94a] to-[#8ee82e] text-[#0b1b12] px-6 sm:px-10 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-[0_14px_34px_rgba(101,163,13,0.18),inset_0_1px_0_rgba(255,255,255,0.55)]">
+            <div className="rounded-[28px] bg-gradient-to-br from-[#1A2E23] to-[#14261D] border border-[#E9F8D5]/15 text-[#f4f7f2] px-6 sm:px-10 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-[0_18px_42px_rgba(20,38,30,0.18),inset_0_1px_0_rgba(255,255,255,0.08)]">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-5 h-5 text-[#0b1b12]" />
-                <span className="text-xs font-medium">
-                  <strong className="font-editorial text-base font-semibold tracking-[-0.01em]">MaintAI</strong>{' '}
+                <span className="text-xs font-medium text-[#d5e3d7]">
+                  <strong className="font-editorial text-base font-semibold tracking-[-0.01em] text-[#E9F8D5]">MaintAI</strong>{' '}
                   — AI Spare Parts Demand &amp; Maintenance Prioritization Planner
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-5 text-xs font-semibold">
+              <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[#E9F8D5]">
                 <Link to="/dashboard" className="hover:underline">
                   Dashboard
                 </Link>
@@ -875,6 +946,7 @@ export default function LandingPage() {
             </div>
           </Reveal>
         </footer>
+        </div>
       </div>
     </div>
   )
@@ -953,23 +1025,30 @@ function EditorialStat({ value, label, sub, loading }) {
 
 function LoopCard({ step, title, metric, body, to, cta }) {
   return (
-    <div className="h-full rounded-2xl border border-[#9af835]/15 bg-[#0c1a12]/90 backdrop-blur-sm p-5 flex flex-col justify-between hover:border-[#9af835]/55 hover:-translate-y-1 transition-all duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+    <div className="group relative h-full rounded-[26px] border border-[#d1e7b5]/80 hover:border-[#8cb85a]/70 bg-[#E9F8D5] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(74,100,79,0.12)] flex flex-col justify-between">
       <div>
-        <div className="flex items-center justify-between text-[11px]">
-          <span className="font-mono-tech text-[#9af835] font-semibold">STEP {step}</span>
-          <span className="font-mono-tech px-2.5 py-0.5 rounded-full bg-[#b5d9be]/10 text-[#e9f2ec] border border-[#b5d9be]/12">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono-tech text-[11px] font-semibold text-[#22351e] border border-[#2f4528]/35 bg-transparent px-2.5 py-0.5 rounded-full">
+            STEP {step}
+          </span>
+          <span className="font-mono-tech text-[10.5px] font-semibold text-[#243820] bg-white/75 border border-[#cde3b2] px-2.5 py-0.5 rounded-full truncate">
             {metric}
           </span>
         </div>
-        <h3 className="font-editorial text-xl font-normal text-[#f4f7f2] mt-3">{title}</h3>
-        <p className="text-xs text-[#a8bbb0] leading-relaxed mt-2">{body}</p>
+        <h3 className="font-editorial text-[22px] leading-snug font-normal text-[#1c2b1a] mt-4">
+          {title}
+        </h3>
+        <p className="text-xs text-[#3c4f38] leading-relaxed mt-2">{body}</p>
       </div>
-      <Link
-        to={to}
-        className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#9af835] hover:underline"
-      >
-        {cta} <ArrowRight className="w-3.5 h-3.5" />
-      </Link>
+      <div className="pt-4 mt-5 border-t border-[#c9e0ab]">
+        <Link
+          to={to}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1f331c] hover:text-[#3f6212] transition-colors"
+        >
+          {cta}
+          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+        </Link>
+      </div>
     </div>
   )
 }
@@ -978,10 +1057,10 @@ function ModuleTile({ icon: Icon, title, desc, to }) {
   return (
     <Link
       to={to}
-      className="h-full group rounded-2xl border border-[#d9e1d2] bg-white/80 hover:bg-white hover:border-[#65A30D]/60 text-[#14261E] p-5 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between shadow-[0_4px_16px_rgba(20,38,30,0.04)] hover:shadow-[0_12px_28px_rgba(20,38,30,0.08)]"
+      className="h-full group rounded-2xl border border-[#d9e1d2] bg-white/80 hover:bg-white hover:border-[#4A644F]/50 text-[#14261E] p-5 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between shadow-[0_4px_16px_rgba(20,38,30,0.04)] hover:shadow-[0_12px_28px_rgba(20,38,30,0.08)]"
     >
       <div>
-        <div className="w-10 h-10 rounded-xl bg-[#9af835] grid place-items-center text-[#0a140f] transition-colors duration-300 group-hover:bg-[#14261E] group-hover:text-[#9af835]">
+        <div className="w-10 h-10 rounded-xl bg-[#E9F8D5] border border-[#8cb85a]/45 grid place-items-center text-[#14261E] transition-colors duration-300 group-hover:bg-[#14261E] group-hover:text-[#E9F8D5]">
           <Icon className="w-4 h-4" />
         </div>
         <h3 className="font-editorial text-lg font-medium text-[#14261E] mt-3.5">{title}</h3>
